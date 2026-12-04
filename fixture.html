@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fixture y resultados · Sur Open</title>
+  <meta name="description" content="Programación y resultados del Sur Open 2da Edición, día por día: horarios, canchas y marcadores en vivo.">
+  <meta name="theme-color" content="#A80F1A">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/fixture.css">
+</head>
+<body data-page="fixture">
+  <div id="site-header"></div>
+
+  <main id="main" class="main">
+    <div id="hero"></div>
+
+    <section class="fx-days" aria-label="Elegí el día">
+      <div class="container">
+        <div class="fx-days__phases" id="fases" aria-hidden="true"></div>
+        <div id="daybar"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="fx-dayhead" id="dayhead"></div>
+
+        <div class="fx-toolbar">
+          <div class="fx-toolbar__cats" id="filtro"></div>
+          <div class="fx-view" role="group" aria-label="Vista">
+            <button class="fx-view__btn is-active" type="button" data-vista="horario" aria-pressed="true"></button>
+            <button class="fx-view__btn" type="button" data-vista="cancha" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div id="resumen-dia" class="fx-resumen" aria-live="polite"></div>
+        <div id="contenido"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/fixture.js"></script>
+</body>
+</html>

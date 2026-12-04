@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inscripción 3ra Edición · Sur Open</title>
+  <meta name="description" content="Inscribite online a la 3ra Edición del Sur Open (marzo 2027): elegís categoría, cargás tus datos y, si es dobles, sumás a tu pareja.">
+  <meta name="theme-color" content="#A80F1A">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/inscripcion.css">
+</head>
+<body data-page="inscripcion">
+  <div id="site-header"></div>
+
+  <main id="main" class="main">
+    <div id="hero"></div>
+
+    <section class="section section--tight">
+      <div class="container ins-layout">
+        <div class="ins-main" id="ins-main">
+          <form class="form ins-form" id="ins-form" novalidate autocomplete="on">
+            <ol class="steps ins-steps" id="ins-steps" aria-label="Pasos de la inscripción">
+              <li class="step" data-step="1"><span>Categoría</span></li>
+              <li class="step" data-step="2"><span>Tus datos</span></li>
+              <li class="step" data-step="3"><span>Compañero/a</span></li>
+              <li class="step" data-step="4"><span>Confirmación</span></li>
+            </ol>
+
+            <!-- Paso 1: categoría -->
+            <fieldset class="ins-panel" data-panel="1">
+              <legend class="ins-panel__title" tabindex="-1"><span class="ins-panel__n">1</span>Elegí tu categoría</legend>
+              <p class="ins-panel__lead">Cupos limitados. Cada categoría arranca con fase de grupos, así que tenés partidos asegurados: al menos 3 en singles y 2 en dobles.</p>
+              <div class="choice-grid ins-cats" id="ins-cats" role="radiogroup" aria-describedby="err-cat"></div>
+              <span class="field__error ins-err" id="err-cat" hidden>Elegí una categoría para seguir.</span>
+            </fieldset>
+
+            <!-- Paso 2: datos -->
+            <fieldset class="ins-panel" data-panel="2" hidden>
+              <legend class="ins-panel__title" tabindex="-1"><span class="ins-panel__n">2</span>Tus datos</legend>
+              <p class="ins-panel__lead">Los usamos para armar los cuadros y avisarte tus horarios por WhatsApp.</p>
+              <div class="field--row ins-row">
+                <div class="field"><label class="label" for="f-nombre">Nombre <span class="req">*</span></label>
+                  <input class="input" id="f-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre"></div>
+                <div class="field"><label class="label" for="f-apellido">Apellido <span class="req">*</span></label>
+                  <input class="input" id="f-apellido" name="apellido" autocomplete="family-name" placeholder="Tu apellido"></div>
+              </div>
+              <div class="field--row ins-row">
+                <div class="field"><label class="label" for="f-dni">DNI <span class="req">*</span></label>
+                  <input class="input" id="f-dni" name="dni" inputmode="numeric" placeholder="Sin puntos" maxlength="10"><span class="hint">7 u 8 números</span></div>
+                <div class="field"><label class="label" for="f-tel">Teléfono (WhatsApp) <span class="req">*</span></label>
+                  <input class="input" id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345-6789"></div>
+              </div>
+              <div class="field"><label class="label" for="f-email">Email <span class="req">*</span></label>
+                <input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@correo.com"></div>
+              <div class="field--row ins-row">
+                <div class="field"><label class="label" for="f-club">Club</label>
+                  <input class="input" id="f-club" name="club" list="clubes" placeholder="Ej.: Independiente"><span class="hint">Si no representás a ningún club, dejalo vacío.</span></div>
+                <div class="field"><label class="label" for="f-nivel">Nivel de juego <span class="req">*</span></label>
+                  <select class="select" id="f-nivel" name="nivel">
+                    <option value="">Elegí una opción</option>
+                    <option>Semi Pro: compito seguido en torneos</option>
+                    <option>Amateur avanzado</option>
+                    <option>Amateur intermedio</option>
+                    <option>Es mi primer torneo</option>
+                  </select></div>
+              </div>
+              <datalist id="clubes"></datalist>
+            </fieldset>
+
+            <!-- Paso 3: compañero/a (solo dobles) -->
+            <fieldset class="ins-panel" data-panel="3" hidden>
+              <legend class="ins-panel__title" tabindex="-1"><span class="ins-panel__n">3</span>Tu compañero/a</legend>
+              <p class="ins-panel__lead" id="ins-pareja-lead">En dobles se inscribe la pareja completa. Tu compañero/a no necesita llenar otro formulario.</p>
+              <label class="check ins-sinpareja"><input type="checkbox" id="f-sinpareja"> <span>Todavía no tengo pareja: anotame en la lista de búsqueda y el organizador me ayuda a armarla.</span></label>
+              <div class="ins-pareja" id="ins-pareja">
+                <div class="field--row ins-row">
+                  <div class="field"><label class="label" for="p-nombre">Nombre <span class="req">*</span></label>
+                    <input class="input" id="p-nombre" name="p-nombre" placeholder="Nombre de tu compañero/a"></div>
+                  <div class="field"><label class="label" for="p-apellido">Apellido <span class="req">*</span></label>
+                    <input class="input" id="p-apellido" name="p-apellido" placeholder="Apellido"></div>
+                </div>
+                <div class="field--row ins-row">
+                  <div class="field"><label class="label" for="p-dni">DNI <span class="req">*</span></label>
+                    <input class="input" id="p-dni" name="p-dni" inputmode="numeric" placeholder="Sin puntos" maxlength="10"></div>
+                  <div class="field"><label class="label" for="p-tel">Teléfono</label>
+                    <input class="input" id="p-tel" name="p-tel" type="tel" inputmode="tel" placeholder="Opcional"><span class="hint">Para sumarlo/a al grupo de WhatsApp de la categoría.</span></div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Paso 4: confirmación -->
+            <fieldset class="ins-panel" data-panel="4" hidden>
+              <legend class="ins-panel__title" tabindex="-1"><span class="ins-panel__n">4</span>Revisá y confirmá</legend>
+              <div class="ins-resumen" id="ins-resumen"></div>
+              <h3 class="title-rule mt-6">¿Cómo vas a pagar?</h3>
+              <div class="choice-grid ins-pagos" role="radiogroup" aria-describedby="err-pago">
+                <label class="choice"><input type="radio" name="pago" value="transferencia">
+                  <span class="choice__box"><strong>Transferencia</strong><span>Cuando el organizador aprueba tu inscripción, te mandamos los datos de la cuenta por WhatsApp y email.</span></span></label>
+                <label class="choice"><input type="radio" name="pago" value="efectivo">
+                  <span class="choice__box"><strong>Efectivo en la sede</strong><span>Pagás en la mesa de control del Complejo Deportivo Avellaneda antes de tu primer partido.</span></span></label>
+              </div>
+              <span class="field__error ins-err" id="err-pago" hidden>Elegí cómo vas a pagar.</span>
+              <label class="check mt-4" id="f-regl-wrap"><input type="checkbox" id="f-regl"> <span>Leí y acepto el <a href="#" data-simulado="el reglamento del torneo">reglamento del Sur Open</a> y autorizo a publicar mi nombre en cuadros y resultados.</span></label>
+              <span class="field__error ins-err" id="err-regl" hidden>Tenés que aceptar el reglamento para inscribirte.</span>
+              <p class="ins-privacidad">Maqueta: esta inscripción no se envía a ningún lado. Los datos que cargues quedan sólo en esta página y se borran al recargarla.</p>
+            </fieldset>
+
+            <div class="ins-nav">
+              <button class="btn btn--ghost" type="button" id="btn-atras">Atrás</button>
+              <button class="btn btn--primary btn--lg" type="submit" id="btn-seguir">Continuar</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="ins-aside" aria-labelledby="t-aside">
+          <div class="ins-aside__card" id="ins-aside"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/inscripcion.js"></script>
+</body>
+</html>

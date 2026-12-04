@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cuadros · Sur Open</title>
+  <meta name="description" content="Cuadros del Sur Open 2da Edición: zonas, posiciones, partidos y llave de eliminación de cada categoría.">
+  <meta name="theme-color" content="#A80F1A">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/categoria.css">
+</head>
+<body data-page="categoria">
+  <div id="site-header"></div>
+
+  <main id="main" class="main">
+    <div class="cat-switch">
+      <div class="container" id="cat-pills"></div>
+    </div>
+
+    <div id="hero"></div>
+
+    <section class="cat-resumen" aria-label="Estado de la categoría">
+      <div class="container" id="resumen"></div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="tabs cat-tabs" role="tablist" aria-label="Vista del cuadro">
+          <button class="tab is-active" type="button" role="tab" id="tab-zonas" aria-controls="panel-zonas" aria-selected="true" data-vista="zonas">Zonas</button>
+          <button class="tab" type="button" role="tab" id="tab-llave" aria-controls="panel-llave" aria-selected="false" data-vista="llave" tabindex="-1">Llave</button>
+        </div>
+
+        <div class="cat-panel" id="panel-zonas" role="tabpanel" aria-labelledby="tab-zonas"></div>
+        <div class="cat-panel" id="panel-llave" role="tabpanel" aria-labelledby="tab-llave" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/categoria.js"></script>
+</body>
+</html>

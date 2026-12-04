@@ -1,0 +1,132 @@
+/* Fixture y resultados — estilos propios de fixture.html (el resto vive en styles.css) */
+
+/* ---------- Tira de días ---------- */
+.fx-days { background: var(--rojo-950); border-block: 1px solid var(--line); padding: var(--s-4) 0 var(--s-3); }
+.fx-daybar { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); padding-top: 2px; scroll-behavior: smooth; }
+.fx-daybar .day { width: 58px; min-height: 74px; position: relative; transition: background .15s var(--ease), border-color .15s; }
+.fx-daybar .day:hover { border-color: var(--line-strong); text-decoration: none; }
+.fx-daybar .day.is-active:hover { border-color: var(--blanco); }
+.fx-daybar .day__tag { min-height: 1.2em; display: inline-flex; align-items: center; }
+.fx-daybar .day--past:not(.is-active) { background: transparent; color: var(--fg-soft); }
+.fx-daybar .day--past .day__tag { opacity: .8; }
+/* Días de llaves: borde de polvo de ladrillo; la final, en lima */
+.fx-daybar .day--llave:not(.is-active) { background: rgba(196, 98, 45, .22); border-color: rgba(196, 98, 45, .9); }
+.fx-daybar .day--llave .day__tag { color: #FFD3BC; }
+.fx-daybar .day--final:not(.is-active) { background: var(--marino); border-color: var(--lima); box-shadow: 0 0 0 1px var(--lima); }
+.fx-daybar .day--final:not(.is-active) .day__tag { color: var(--lima); }
+.fx-daybar .day.is-active .day__tag { color: var(--rojo-700); }
+.fx-daybar .day.is-today:not(.is-active) { box-shadow: inset 0 0 0 1px var(--lima); }
+.fx-daybar .day.is-today.is-active { box-shadow: 0 0 0 3px var(--lima); }
+
+.fx-days__phases { display: none; }
+@media (min-width: 1000px) {
+  .fx-daybar { margin-inline: 0; padding-inline: 2px; justify-content: space-between; }
+  .fx-daybar .day { width: auto; flex: 1 1 0; }
+  .fx-days__phases { display: flex; gap: var(--s-2); margin: 0 2px var(--s-2); }
+  .fx-phase { flex: var(--n) 1 0; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-soft); border-top: 1px solid var(--line-strong); padding-top: 4px; white-space: nowrap; overflow: hidden; }
+  .fx-phase--final { color: var(--lima); border-top-color: var(--lima); }
+  .fx-phase--cuartos, .fx-phase--semis { color: #FFD3BC; border-top-color: var(--polvo); }
+}
+
+/* ---------- Cabecera del día ---------- */
+.fx-dayhead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.fx-dayhead__txt { text-align: center; min-width: 0; }
+.fx-dayhead__kicker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3em .6em; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--fg-soft); }
+.fx-dayhead__title { margin-top: 4px; font-size: clamp(1.5rem, 6.4vw, 2.6rem); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.025em; line-height: .95; }
+.fx-dayhead__nav { flex: none; }
+@media (min-width: 768px) {
+  .fx-dayhead__txt { text-align: left; }
+  .fx-dayhead__kicker { justify-content: flex-start; }
+  .fx-dayhead { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .fx-dayhead__txt { grid-column: 1; grid-row: 1; }
+}
+
+/* ---------- Toolbar: filtro + vista ---------- */
+.fx-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-bottom: var(--s-3); }
+.fx-toolbar__cats { min-width: 0; }
+.fx-toolbar__cats .pills { padding-bottom: 2px; }
+.fx-view { display: inline-flex; padding: 3px; gap: 3px; border-radius: var(--r-pill); background: rgba(0,0,0,.25); border: 1px solid var(--line); justify-self: start; }
+.fx-view__btn { display: inline-flex; align-items: center; gap: .45em; min-height: 40px; padding: 0 1.05em; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--fg); font: inherit; font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; cursor: pointer; }
+.fx-view__btn:hover { background: rgba(255,255,255,.1); }
+.fx-view__btn.is-active { background: var(--blanco); color: var(--rojo-700); }
+@media (min-width: 900px) {
+  .fx-toolbar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+
+/* ---------- Resumen del día ---------- */
+.fx-resumen { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); padding: var(--s-3) 0; margin-bottom: var(--s-4); border-block: 1px solid var(--line); font-size: var(--fs-sm); color: var(--fg-soft); }
+.fx-resumen:empty { display: none; }
+.fx-count { display: inline-flex; align-items: center; gap: .35em; }
+.fx-count b { color: var(--fg); font-weight: 900; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.fx-count--live, .fx-count--live b { color: var(--lima); }
+.fx-count--total { text-transform: uppercase; font-weight: 800; color: var(--fg); }
+.fx-count--hora { margin-left: auto; font-size: var(--fs-xs); }
+
+/* ---------- Banner de llaves / finales ---------- */
+.fx-banner { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-4); margin-bottom: var(--s-5); border-radius: var(--r-sm); background: rgba(196, 98, 45, .2); border: 1px solid rgba(196, 98, 45, .8); font-size: var(--fs-sm); }
+.fx-banner svg { flex: none; margin-top: 1px; }
+.fx-banner--final { background: var(--marino); border-color: var(--lima); }
+.fx-banner--final svg { color: var(--lima); }
+
+/* ---------- En juego (arriba, destacado) ---------- */
+.fx-live { margin-bottom: var(--s-6); padding: var(--s-4); border-radius: var(--r-md); background: rgba(215, 242, 58, .07); border: 1px solid rgba(215, 242, 58, .45); }
+.fx-live__title { display: flex; align-items: center; gap: .5em; margin-bottom: var(--s-3); font-size: var(--fs-lg); font-weight: 900; font-style: italic; text-transform: uppercase; font-stretch: 110%; color: var(--lima); }
+@media (min-width: 1100px) { .fx-live__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Vista por horario ---------- */
+.fx-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.fx-slot { display: grid; gap: var(--s-3); }
+.fx-slot__hora { display: flex; align-items: baseline; gap: var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px solid var(--line-strong); }
+.fx-slot__hora span { font-size: 2rem; font-weight: 900; font-style: italic; font-stretch: 112%; letter-spacing: -.03em; line-height: 1; }
+.fx-slot__hora small { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; color: var(--fg-soft); letter-spacing: .03em; }
+.fx-slot.is-done .fx-slot__hora span { color: var(--fg-soft); }
+.fx-slot.is-live .fx-slot__hora span { color: var(--lima); }
+.fx-slot__live { display: flex; align-items: center; gap: .6em; min-height: 48px; padding: var(--s-3) var(--s-4); border: 1px dashed rgba(215,242,58,.6); border-radius: var(--r-sm); color: var(--lima); font-size: var(--fs-sm); font-weight: 700; text-decoration: none; }
+.fx-slot__live:hover { background: rgba(215,242,58,.08); text-decoration: none; }
+.fx-slot__lista { display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .fx-slot__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .fx-slot { grid-template-columns: 120px minmax(0, 1fr); gap: var(--s-5); }
+  .fx-slot__hora { flex-direction: column; gap: 4px; border-bottom: 0; border-top: 2px solid var(--line-strong); padding: var(--s-3) 0 0; align-self: start; }
+  .fx-slot__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Vista por cancha ---------- */
+/* Mobile: una columna por cancha, apiladas. Desktop: grilla canchas × horarios. */
+.fx-grid { display: block; }
+.fx-grid__corner, .fx-grid__hora { display: none; }
+.fx-grid__cancha { display: flex; align-items: center; gap: .6em; margin: var(--s-5) 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 2px solid var(--line-strong); font-weight: 900; text-transform: uppercase; font-stretch: 108%; font-size: var(--fs-lg); }
+.fx-grid__cancha small { margin-left: auto; font-size: var(--fs-xs); font-weight: 700; color: var(--fg-soft); letter-spacing: .03em; }
+.fx-grid__cancha .status { margin-left: auto; }
+.fx-grid__num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-xs); background: var(--polvo); color: var(--blanco); font-size: 1.2rem; font-style: italic; font-weight: 900; }
+.fx-grid__cancha.is-live .fx-grid__num { background: var(--lima); color: var(--marino); }
+.fx-grid__cell { display: grid; gap: var(--s-2); margin-bottom: var(--s-3); }
+.fx-grid__cellhora { font-size: .95rem; font-weight: 900; font-style: italic; letter-spacing: -.01em; }
+.fx-grid__cell--libre { display: none; }
+.fx-grid__cell--allday { display: block; }
+.fx-grid__cell--libre { padding: var(--s-3); border: 1px dashed var(--line); border-radius: var(--r-sm); color: var(--fg-mute); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; text-align: center; }
+
+@media (min-width: 900px) {
+  .fx-grid { display: grid; grid-template-columns: 72px repeat(var(--canchas), minmax(0, 1fr)); gap: var(--s-3); align-items: stretch; }
+  .fx-grid__corner { display: grid; place-items: end start; grid-column: 1; grid-row: 1; color: var(--fg-soft); padding-bottom: var(--s-2); }
+  .fx-grid__hora { display: block; grid-column: 1; padding-top: var(--s-2); border-top: 2px solid var(--line-strong); font-size: 1.4rem; font-weight: 900; font-style: italic; font-stretch: 110%; letter-spacing: -.03em; line-height: 1; }
+  .fx-grid__cancha { grid-row: 1; margin: 0; font-size: var(--fs-md); flex-wrap: wrap; }
+  .fx-grid__cell { margin: 0; align-content: start; }
+  .fx-grid__cellhora { display: none; }
+  .fx-grid__cell--libre { display: grid; place-items: center; }
+  .fx-grid__cell .match { height: 100%; align-content: start; padding: var(--s-2) var(--s-3) var(--s-3); }
+  .fx-grid__cell .match__meta { align-items: flex-start; font-size: .64rem; line-height: 1.25; }
+  .fx-grid__cell .match__meta .status { flex: none; }
+  .fx-grid__cell .match__row { gap: var(--s-2); min-height: 30px; }
+  .fx-grid__cell .match__name { font-size: .9rem; }
+  .fx-grid__cell .set { min-width: 22px; height: 26px; font-size: .88rem; }
+  .fx-grid__cell .set--points { min-width: 28px; }
+}
+
+/* ---------- Vacío ---------- */
+.fx-empty { display: grid; justify-items: center; gap: var(--s-3); padding-block: var(--s-7); }
+.fx-empty svg { opacity: .7; }
+.fx-live__title { scroll-margin-top: calc(var(--header-h) + var(--s-5)); }
+.fx-daybar .day--empty:not(.is-active) { opacity: .45; }
+/* Partidos sin cancha asignada: bloque aparte, fuera de la grilla */
+.fx-confirmar { margin-top: var(--s-6); }

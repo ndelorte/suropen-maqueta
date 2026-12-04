@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ranking · Sur Open</title>
+  <meta name="description" content="Ranking Sur Open: el circuito anual del torneo SemiPRO de la Zona Sur. Puntos por edición, en vivo durante la 2da Edición, y los 8 mejores de cada categoría al Masters.">
+  <meta name="theme-color" content="#A80F1A">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ranking.css">
+</head>
+<body data-page="ranking">
+  <div id="site-header"></div>
+
+  <main id="main" class="main">
+    <div id="hero"></div>
+
+    <!-- El circuito: 3 ediciones + Masters -->
+    <section class="section section--tight" aria-labelledby="t-circuito">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="t-circuito">El circuito</h2>
+          <p>Cada edición del Sur Open suma puntos. Al cierre de la temporada, los 8 mejores de cada categoría juegan el Masters.</p>
+        </div>
+        <ol class="rk-circuito" id="circuito"></ol>
+      </div>
+    </section>
+
+    <!-- Ranking por categoría -->
+    <section class="section section--dark" aria-labelledby="t-ranking">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="t-ranking">Ranking <span class="rk-cat-name" id="cat-name"></span></h2>
+          <p id="rk-actualizado"></p>
+        </div>
+        <div id="pills"></div>
+        <div class="rk-podium" id="podio"></div>
+        <div id="tabla"></div>
+      </div>
+    </section>
+
+    <!-- Cómo se suman puntos -->
+    <section class="section" aria-labelledby="t-puntos">
+      <div class="container rk-puntos">
+        <div>
+          <div class="section-head"><h2 id="t-puntos">Cómo se suman puntos</h2></div>
+          <div id="puntos"></div>
+        </div>
+        <aside class="rk-masters" aria-labelledby="t-masters">
+          <span class="chip chip--lima">Fin de temporada</span>
+          <h3 class="rk-masters__title" id="t-masters">Masters<span>Sur Open</span></h3>
+          <p>Los <b>8 mejores</b> de cada categoría al cierre del circuito se cruzan en el Masters: el torneo de los que más sumaron en el año.</p>
+          <ul class="rk-masters__list">
+            <li>Cupo directo para el top 8 de cada categoría.</li>
+            <li>En dobles, el ranking es por pareja.</li>
+            <li>Si empatan en puntos, desempata quien sumó más en la última edición.</li>
+          </ul>
+          <a class="btn btn--primary" href="inscripcion.html">Sumá puntos en la 3ra Edición</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ranking.js"></script>
+</body>
+</html>

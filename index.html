@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sur Open · Torneo Semi Pro de la Zona Sur · 2da Edición</title>
+  <meta name="description" content="Sur Open, el torneo SemiPRO de la Zona Sur. 2da Edición del 30/11 al 12/12/2026 en el Complejo Deportivo Avellaneda (Club Atlético Independiente). Cuadros, resultados en vivo y ranking.">
+  <meta name="theme-color" content="#A80F1A">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="inicio">
+  <div id="site-header"></div>
+
+  <main id="main" class="main">
+
+    <!-- HERO tipo afiche -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="hero__kicker"><span class="semipro">Torneo <span>Semi</span><em>PRO</em></span><span class="chip chip--outline">2da Edición</span></p>
+          <h1 class="lockup hero__lockup" id="hero-title" aria-label="Sur Open"><span class="lockup__sur" aria-hidden="true">SUR</span><span class="lockup__open" aria-hidden="true">OPEN</span></h1>
+          <p class="hero__sede">Complejo Deportivo Avellaneda</p>
+        </div>
+        <figure class="hero__photo">
+          <img src="assets/ig/afiche.jpg" width="512" height="640" alt="Jugador del Sur Open sacando, foto del afiche oficial de la 2da Edición">
+        </figure>
+        <div class="hero__info">
+          <div class="hero__dates">
+            <span class="hero__range"><b>30</b><small>nov</small><i aria-hidden="true"></i><b>12</b><small>dic</small></span>
+            <span class="hero__year">2026 · Club Atlético Independiente · Polvo de ladrillo</span>
+          </div>
+          <p class="hero__lead">El torneo SemiPRO de la Zona Sur. Cuatro categorías, <span id="hero-jugadores">50</span> jugadores y la final el sábado 12 de diciembre.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary btn--lg" href="#en-juego"><span class="live-dot" style="background:var(--marino)"></span>Ver partidos en vivo</a>
+            <a class="btn btn--ghost btn--lg" href="categoria.html">Ver cuadros</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estado del torneo -->
+    <section class="estado" aria-label="Estado del torneo">
+      <div class="container" id="estado"></div>
+    </section>
+
+    <!-- EN JUEGO HOY -->
+    <section class="section" id="en-juego" aria-labelledby="t-enjuego">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="t-enjuego">En juego hoy</h2>
+          <a class="section-head__link" href="fixture.html?d=2026-12-04">Programación completa</a>
+        </div>
+        <div class="scoreboard-grid" id="tablero"></div>
+        <div class="hoy-grid" id="grilla-hoy"></div>
+      </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="section section--dark" aria-labelledby="t-cat">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="t-cat">Cuadros</h2>
+          <p>Fase de grupos del 30/11 al 8/12. Después, eliminación directa hasta las finales del sábado 12.</p>
+        </div>
+        <div class="grid-4" id="categorias"></div>
+      </div>
+    </section>
+
+    <!-- Premios -->
+    <section class="section" aria-labelledby="t-premios">
+      <div class="container">
+        <div class="section-head"><h2 id="t-premios">Premios</h2></div>
+        <div class="premios">
+          <div class="premio">
+            <span class="premio__label">1er puesto<br><b>Single</b></span>
+            <span class="premio__monto" id="premio-monto-0"><small>$</small>250.000</span>
+          </div>
+          <div class="premio">
+            <span class="premio__label">1er puesto<br><b>Dobles</b></span>
+            <span class="premio__monto" id="premio-monto-1"><small>$</small>300.000</span>
+          </div>
+          <figure class="premios__foto photo is-hover">
+            <img src="assets/ig/reel-2.jpg" width="360" height="640" alt="Mesa de premios en la cancha" loading="lazy">
+            <figcaption class="photo__caption">Y muchos premios más: sorteos de Independiente Store y Kirschbaum entre todos los inscriptos.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados y próximos -->
+    <section class="section section--dark" aria-label="Resultados y próximos partidos">
+      <div class="container grid-2 resultados">
+        <div>
+          <div class="section-head"><h2>Últimos resultados</h2><a class="section-head__link" href="fixture.html">Todos</a></div>
+          <div class="match-list" id="ultimos"></div>
+        </div>
+        <div>
+          <div class="section-head"><h2>Próximos partidos</h2><a class="section-head__link" href="fixture.html?d=2026-12-05">Fixture</a></div>
+          <div class="match-list" id="proximos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="section" aria-labelledby="t-galeria">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="t-galeria">Galería</h2>
+          <a class="section-head__link" href="https://www.instagram.com/suropen.tenis/" target="_blank" rel="noopener">@suropen.tenis</a>
+        </div>
+        <div class="galeria" id="galeria"></div>
+      </div>
+    </section>
+
+    <!-- Sede -->
+    <section class="section section--dark" aria-labelledby="t-sede">
+      <div class="container sede">
+        <div class="sede__map" id="sede-mapa"></div>
+        <div class="sede__info">
+          <div class="section-head"><h2 id="t-sede">La sede</h2></div>
+          <h3 class="sede__nombre">Complejo Deportivo Avellaneda</h3>
+          <p class="lead">Club Atlético Independiente. Todo el torneo se juega en las canchas de polvo de ladrillo del complejo. Acercate a alentar.</p>
+          <dl class="sede__datos">
+            <div><dt>Canchas</dt><dd>4 · polvo de ladrillo</dd></div>
+            <div><dt>Partidos del torneo</dt><dd>Lun a vie desde las 17 (último turno 20:30) · fines de semana desde las 10</dd></div>
+            <div><dt>Dirección</dt><dd>Avellaneda, Buenos Aires <span class="muted">(a confirmar)</span></dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Complejo+Deportivo+Club+Atletico+Independiente+Avellaneda" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn--ghost" href="fixture.html">Horarios de hoy</a>
+          </div>
+          <figure class="orga">
+            <div class="orga__foto photo photo--color"><img src="assets/ig/organizadores.jpg" width="360" height="640" alt="La organización del Sur Open, con raquetas en la cancha" loading="lazy"></div>
+            <figcaption><span class="small muted">Sur Open</span><strong>La organización</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors -->
+    <section class="section section--tight" aria-labelledby="t-sponsors">
+      <div class="container">
+        <div class="section-head"><h2 id="t-sponsors">Acompañan</h2></div>
+        <div class="sponsors" id="sponsors"></div>
+      </div>
+    </section>
+
+    <!-- CTA inscripción -->
+    <section class="section" aria-labelledby="t-cta">
+      <div class="container">
+        <div class="cta">
+          <div class="cta__bg photo" aria-hidden="true"><img src="assets/ig/polvo.jpg" width="361" height="640" alt="" loading="lazy"></div>
+          <div class="cta__body">
+            <span class="chip chip--lima">Inscripción abierta</span>
+            <h2 class="cta__title" id="t-cta">3ra Edición<span>Marzo 2027</span></h2>
+            <p class="lead">Anotate online en dos minutos: elegís categoría, cargás tus datos y, si es dobles, sumás a tu pareja. Cupos limitados por categoría.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary btn--lg" href="inscripcion.html">Inscribirme</a>
+              <a class="btn btn--ghost btn--lg" href="ranking.html">Ver ranking</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

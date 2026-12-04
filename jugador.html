@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jugador · Sur Open</title>
+  <meta name="description" content="Perfil de jugador del Sur Open: récord, ranking, partidos, posición en su zona y camino en la llave.">
+  <meta name="theme-color" content="#A80F1A">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/jugador.css">
+</head>
+<body data-page="jugador">
+  <div id="site-header"></div>
+
+  <main id="main" class="main">
+    <!-- Buscador de jugadores -->
+    <div class="container pj-search-bar">
+      <nav class="page-hero__crumbs pj-crumbs" aria-label="Migas de pan" id="crumbs"></nav>
+      <div class="pj-search" role="search">
+        <label class="visually-hidden" for="pj-q">Buscar jugador</label>
+        <input class="input pj-search__input" id="pj-q" type="search" placeholder="Buscar jugador o jugadora…" autocomplete="off"
+               role="combobox" aria-expanded="false" aria-controls="pj-res" aria-autocomplete="list">
+        <ul class="pj-search__res" id="pj-res" role="listbox" hidden></ul>
+      </div>
+    </div>
+
+    <!-- Player card -->
+    <div id="card"></div>
+
+    <div id="contenido"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/jugador.js"></script>
+</body>
+</html>
