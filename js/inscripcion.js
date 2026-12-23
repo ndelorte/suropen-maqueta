@@ -18,7 +18,7 @@
   ui.mount('#hero', ui.pageHero({
     crumbs: [['Inicio', 'index.html'], ['Inscripción']],
     titulo: '<em>Inscripción</em> <span>' + esc(prox.texto) + '</span>',
-    sub: [esc(prox.fechas), esc(SO.torneo.sede.nombre), 'Polvo de ladrillo', 'Cupos limitados'],
+    sub: [esc(prox.fechas), 'Sede a confirmar', 'Cupos limitados'],
     art: true
   }));
 
@@ -244,7 +244,7 @@
       '<dl class="ins-aside__list">' +
         fila('Categoría', c ? esc(c.corto) : '<span class="muted">Sin elegir</span>') +
         fila(esDobles() ? 'Pareja' : 'Jugador/a', (nombre ? '<span class="name">' + esc(nombre) + '</span>' : '<span class="muted">—</span>') + (pareja ? ' <span class="muted">/</span> <span class="name">' + esc(pareja) + '</span>' : '')) +
-        fila('Sede', esc(SO.torneo.sede.nombre)) +
+        fila('Sede', 'A confirmar') +
         fila('Inscripción', o ? '<b class="tnum">' + esc(SO.money(o.precio)) + '</b> ' + (o.porPareja ? 'por pareja' : 'por jugador') : '<span class="muted">—</span>') +
       '</dl>' +
       '<ul class="ins-aside__perks">' +
@@ -262,7 +262,7 @@
     var nombrePareja = d.pareja ? d.pareja.nombre + ' ' + d.pareja.apellido : null;
     var pago = radio('pago') === 'transferencia'
       ? 'Transferencia: cuando el organizador apruebe la inscripción te mandamos los datos de la cuenta por WhatsApp al ' + d.yo.tel + '.'
-      : 'Efectivo en la sede: pagás en la mesa de control del Complejo antes de tu primer partido.';
+      : 'Efectivo en la sede: pagás en la mesa de control antes de tu primer partido.';
     ui.mount('#ins-main',
       '<section class="ins-ok" aria-labelledby="t-ok" tabindex="-1" id="ins-ok">' +
         '<div class="ins-ok__badge" aria-hidden="true">' + ui.icon('check') + '</div>' +

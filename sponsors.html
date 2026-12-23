@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sumá tu marca · Sur Open</title>
+  <meta name="description" content="Espacios para marcas en el Sur Open: tablero en vivo, placas de Instagram y cancha.">
+  <meta name="theme-color" content="#0E1B3D">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/secciones.css">
+</head>
+<body data-page="sponsors">
+  <div id="site-header"></div>
+  <main id="main" class="main">
+    <div id="hero"></div>
+    <section class="section section--tight" aria-label="El torneo en números"><div class="container"><dl class="cifras" id="cifras"></dl></div></section>
+    <section class="section claro" aria-labelledby="t-prueba">
+      <div class="container">
+        <div class="section-head"><h2 id="t-prueba">Probá cómo se ve</h2></div>
+        <div class="field prueba__campo"><label class="label" for="marca">El nombre de tu marca</label><input class="input" id="marca" maxlength="22" placeholder="Tu marca"></div>
+        <div class="prueba">
+          <div>
+            <figure><div id="p-tablero"></div><div class="auspicia"><span>Resultados en vivo con</span><b data-marca></b></div><figcaption>En el tablero en vivo, mientras se juega.</figcaption></figure>
+            <figure><div class="lona" aria-hidden="true"><div class="lona__tela"><b data-marca></b><span class="lockup"><span class="lockup__sur">SUR</span><span class="lockup__open">OPEN</span></span><b data-marca></b></div></div><figcaption>En la lona del fondo de cancha, que sale en todas las fotos.</figcaption></figure>
+          </div>
+          <figure><div class="placa-frame" id="p-placa" style="margin:0"></div><figcaption>En las placas que se publican y que cada jugador comparte.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="t-hoy"><div class="container">
+      <div class="section-head"><h2 id="t-hoy">Ya acompañan</h2></div><div class="sponsors" id="sponsors"></div>
+    </div></section>
+    <section class="section claro" aria-labelledby="t-niv">
+      <div class="container dos">
+        <div>
+          <div class="section-head"><h2 id="t-niv">Formas de sumarse</h2></div>
+          <div class="scroll-x"><table class="niveles" id="niveles"></table></div>
+          <p class="epigrafe">Propuesta de ejemplo. Los niveles y los valores los define la organización.</p>
+        </div>
+        <form class="form form-caja" data-form="Recibimos tu consulta (simulado).">
+          <h3 class="h-3">Hablemos</h3>
+          <div class="field"><label class="label" for="s-marca">Marca <span class="req">*</span></label><input class="input" id="s-marca" required></div>
+          <div class="field"><label class="label" for="s-nom">Tu nombre <span class="req">*</span></label><input class="input" id="s-nom" autocomplete="name" required></div>
+          <div class="field"><label class="label" for="s-tel">WhatsApp <span class="req">*</span></label><input class="input" id="s-tel" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label class="label" for="s-int">Me interesa</label><select class="select" id="s-int"><option>Sponsor principal</option><option>Sponsor oficial</option><option>Acompañar con premios o productos</option></select></div>
+          <button class="btn btn--dark btn--lg" type="submit">Quiero sumar mi marca</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/sponsors.js"></script>
+</body>
+</html>

@@ -70,6 +70,7 @@
   });
   var puedeGuardar = SO.demo.disponible();
   function persistir() { SO.demo.guardar(demo); }
+  doc.addEventListener('so:sede', function (e) { demo.sede = e.detail; });
   function guardarSponsors() { demo.sponsors = SO.sponsors.slice(); persistir(); }
 
   // Partidos "sin cancha": la marca vive en el partido (m.sinCancha, la aplica data.js) para que el sitio los
@@ -247,7 +248,7 @@
       '<ul class="pn-bars mt-4">' + SO.categorias.map(function (c) {
         var ps = partidosGrupos(c.slug), j = ps.filter(function (m) { return m.estado === 'finalizado'; }).length;
         return '<li><div class="pn-bars__top"><span>' + esc(c.corto) + '</span><span><b>' + j + '</b><small>de ' + ps.length + ' partidos</small></span></div>' +
-          '<div class="pn-bar pn-bar--red"><i style="width:' + Math.round(j / ps.length * 100) + '%"></i></div></li>';
+          '<div class="pn-bar pn-bar--azul"><i style="width:' + Math.round(j / ps.length * 100) + '%"></i></div></li>';
       }).join('') + '</ul>';
 
     var sinC = Object.keys(state.sinCancha).length, conf = conflictos().length;
@@ -1100,13 +1101,20 @@
       '<button class="btn btn--sm btn--primary" data-act="sp-add">' + ico('check').replace('<path d="m5 12.5 4.5 4.5L19 7.5"/>', '<path d="M12 5v14M5 12h14"/>') + ' Agregar sponsor</button></div>' +
       (l.length ? '<ul class="pn-spons" id="pn-spons">' + items + '</ul>' : '<div class="pn-empty"><strong>Todavía no hay sponsors</strong>Agregá el primero con el botón de arriba.</div>') + '</div>';
   }
+  function contSede() {
+    return '<div class="pn-placa"><div class="pn-placa__ctrl panel-card"><div><h2 class="panel-card__title">Colores de la sede</h2>' +
+      '<p class="small muted">Elegí el color del club que recibe la edición. Cambian el sitio y las placas de Instagram. El escudo, la lima y el tablero quedan siempre iguales.</p></div>' +
+      ui.selectorSede() + '<div><a class="btn btn--dark" href="index.html">Ver el sitio con estos colores</a></div></div>' +
+      '<div class="pn-placa__stage"><div class="placa-frame">' + ui.placaCuadros(SO.categorias[0].slug, { titulo: 'Cuadros' }) + '</div></div></div>';
+  }
   RENDER.contenido = function () {
     var t = state.cont.tab;
     $('#contenido').innerHTML =
-      '<div class="tabs pn-tabs" role="tablist" style="--n:2">' +
+      '<div class="tabs pn-tabs" role="tablist" style="--n:3">' +
         '<button type="button" class="tab' + (t === 'placa' ? ' is-active' : '') + '" role="tab" aria-selected="' + (t === 'placa') + '" data-act="cont-tab" data-tab="placa">Publicar placa</button>' +
-        '<button type="button" class="tab' + (t === 'sponsors' ? ' is-active' : '') + '" role="tab" aria-selected="' + (t === 'sponsors') + '" data-act="cont-tab" data-tab="sponsors">Sponsors<small>' + SO.sponsors.length + '</small></button></div>' +
-      '<div id="cont-body">' + (t === 'placa' ? contPlaca() : contSponsors()) + '</div>';
+        '<button type="button" class="tab' + (t === 'sponsors' ? ' is-active' : '') + '" role="tab" aria-selected="' + (t === 'sponsors') + '" data-act="cont-tab" data-tab="sponsors">Sponsors<small>' + SO.sponsors.length + '</small></button>' +
+        '<button type="button" class="tab' + (t === 'sede' ? ' is-active' : '') + '" role="tab" aria-selected="' + (t === 'sede') + '" data-act="cont-tab" data-tab="sede">Colores de la sede</button></div>' +
+      '<div id="cont-body">' + (t === 'placa' ? contPlaca() : t === 'sede' ? contSede() : contSponsors()) + '</div>';
   };
   function formSponsor(idx) {
     var s = idx >= 0 ? SO.sponsors[idx] : { nombre: '', bajada: '', handle: '', url: '', rol: 'Acompaña', rubro: '' };

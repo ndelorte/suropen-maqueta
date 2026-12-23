@@ -13,7 +13,7 @@ Reglas: funciona con `file://`, así que nada de `fetch()`, ES modules ni build.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cuadros · Sur Open</title>
-  <meta name="theme-color" content="#A80F1A">
+  <meta name="theme-color" content="#0E1B3D">
   <link rel="icon" href="assets/ig/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,14 +46,16 @@ Reglas: funciona con `file://`, así que nada de `fetch()`, ES modules ni build.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--rojo-500` / `--rojo-600` | `#C1121F` / `#A80F1A` | Rojo dominante (fondo de estudio, botones rojos) |
-| `--rojo-800` / `--rojo-900` / `--rojo-950` | `#6E0A12` / `#4A060C` / `#33040A` | Bordes del gradiente, footer, franjas oscuras |
-| `--bordo` | `#7A1A1E` | Placas (tarjetas de categoría, premios, placa IG) |
+| `--sede-500` … `--sede-950` | azules del escudo | Color de la **sede**: fondo, footer, franjas. Por defecto, azul (identidad general) |
+| `--placa` | `#16295A` | Placas y tarjetas sólidas; también cambia con la sede |
+| `--sombra-rgb` | `5, 11, 30` | Tinte de sombras y velos: `rgba(var(--sombra-rgb), .5)` |
+| `--azul` | `#2450B8` | Acento sobre fondo claro (panel y `.claro`) |
+| `--alerta` / `--estrella` | `#B3261E` / `#F0623A` | Errores y conflictos / punto de "en vivo" |
 | `--marino` (+ `-950`, `-900`, `-700`, `-500`, `-200`) | `#0E1B3D` | Escudo: scoreboard TV, panel admin, avatar |
-| `--lima` | `#D7F23A` | **Solo acento**: en vivo, CTA principal, ganador, clasificados |
+| `--lima` | `#D7F23A` | En vivo, CTA principal, ganador, clasificados y la franja de la próxima edición |
 | `--polvo` | `#C4622D` | Polvo de ladrillo: WO, número de cancha |
-| `--fg`, `--fg-soft`, `--fg-mute` | blanco 100 / 86 / 72 % | Texto (sobre rojo, siempre blanco) |
-| `--surface`, `--surface-2`, `--surface-solid` | bordó translúcido | Fondo de tarjetas sobre el rojo |
+| `--fg`, `--fg-soft`, `--fg-mute` | blanco 100 / 86 / 72 % | Texto (sobre el color de la sede, siempre blanco) |
+| `--surface`, `--surface-2`, `--surface-solid` | translúcido | Fondo de tarjetas sobre el color de la sede |
 | `--line`, `--line-strong` | blanco 22 % / 90 % | Filetes (el "filete blanco fino" del afiche es `--line-strong`) |
 | `--s-1` … `--s-9` | 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 px | Espaciado |
 | `--r-xs/sm/md/pill` | 2 · 4 · 8 · 999 px | Radios: placas casi rectas, pills redondas |
@@ -62,6 +64,22 @@ Reglas: funciona con `file://`, así que nada de `fetch()`, ES modules ni build.
 `body.theme-panel` redefine los semánticos (`--fg`, `--surface`, `--line`…), así que los componentes se adaptan solos.
 
 **Tipografía:** Archivo (variable: peso 100–900, ancho 62–125 %, itálica), con fallback Helvetica/Arial. Títulos en mayúsculas, peso 800–900 y `font-stretch` 105–118 %. Nombres de jugadores en itálica liviana, formato "Apellido, Nombre" (clase `.name`). Números con `.tnum` / tabular-nums.
+
+### Colores de la sede
+
+La identidad general es **azul + lima**. El rojo es sólo la "piel" de la edición jugada en Independiente. `SO.sede` (js/data.js) deriva todos los tonos de un único color y oscurece los muy claros para que el texto blanco se lea.
+
+- `SO.sede.elegir('general' | 'cai' | '#rrggbb')` guarda y aplica. `SO.sede.actual()` devuelve el valor. Al cambiar se dispara el evento `so:sede`.
+- `SO.ui.selectorSede()` dibuja el selector (está en `propuesta.html` y en Panel → Contenido → Colores de la sede).
+- No uses colores fijos para fondos: usá `--sede-*`, `--placa` y `--sombra-rgb`.
+
+### Secciones claras
+
+`<section class="section claro">` pasa la sección a fondo claro: redefine los semánticos y reutiliza las variantes del panel. Las piezas oscuras adentro (tablero, placa, tarjeta de categoría, `.edi`) conservan el texto blanco; para otras, agregá `.oscuro`.
+
+### Páginas nuevas
+
+`css/secciones.css` reúne sus estilos. `circuito.html` (ediciones, campeones, convocatoria a clubes), `sponsors.html` (para marcas) y `propuesta.html` (recorrido para la organización, fuera del menú y con `noindex`). Formularios simulados: `<form data-form="Mensaje de confirmación">`.
 
 ## 3. Componentes (clases + snippet)
 
@@ -77,7 +95,7 @@ Tamaños del lockup: por defecto `--fs-mega`, y `.lockup--lg`, `--md` y `--sm`. 
 ### Layout / utilidades
 `.container` (`--narrow`) · `.section` (`--tight`, `--dark`, `--marino`) · `.grid-2` `.grid-3` `.grid-4` `.grid-auto` (todas pasan a una columna en mobile) · `.stack` `.stack-sm` `.stack-lg` · `.row` `.row--between` · `.card` `.card--solid` · `.divider` · `.scroll-x` · `.text-center` · `.mt-0/2/4/6` `.mb-4` · `.hide-mobile` `.hide-desktop` · `.visually-hidden` · `.empty` (estado vacío) · `.chip` (`--lima`, `--marino`, `--polvo`, `--outline`) · `.stats > .stat > .stat__value + .stat__label`.
 
-### Hero interior (rojo chico)
+### Hero interior
 ```js
 SO.ui.mount('#hero', SO.ui.pageHero({
   crumbs: [['Inicio', 'index.html'], ['Cuadros']],
@@ -94,7 +112,7 @@ Clases: `.page-hero`, `__crumbs`, `__title`, `__sub`, `__actions`, `__art`.
 <a class="btn btn--primary" href="inscripcion.html">Inscribirme</a>   <!-- lima: UN solo CTA principal por vista -->
 <button class="btn btn--ghost">Ver cuadros</button>
 ```
-Variantes: `--primary` (lima), `--light` (blanco con texto rojo), `--ghost` (borde blanco), `--dark` (marino), `--red`, `--wa` (WhatsApp), `--link`. Tamaños: `--sm`, `--lg`, `--block`, `--icon`. Contenedor: `.btn-row`. Íconos: `SO.ui.icon('download')`.
+Variantes: `--primary` (lima), `--light` (blanco con texto del color de la sede), `--ghost` (borde blanco), `--dark` (marino), `--red`, `--wa` (WhatsApp), `--link`. Tamaños: `--sm`, `--lg`, `--block`, `--icon`. Contenedor: `.btn-row`. Íconos: `SO.ui.icon('download')`.
 
 ### Pills de categoría / tabs / selector de día
 ```js
@@ -110,7 +128,7 @@ Selector de día (fixture):
 
 ### Pill de estado
 `SO.ui.statusPill(partido)` o `SO.ui.statusPill('en_juego'|'finalizado'|'programado'|'wo')`.
-HTML: `<span class="status status--live">En juego</span>` (punto rojo pulsante sobre lima), `--done`, `--sched`, `--wo`. Punto suelto: `<span class="live-dot"></span>`.
+HTML: `<span class="status status--live">En juego</span>` (punto naranja pulsante sobre lima), `--done`, `--sched`, `--wo`. Punto suelto: `<span class="live-dot"></span>`.
 
 ### Tarjeta de partido
 ```js
@@ -156,7 +174,7 @@ Estructura: `.bracket-wrap > .bracket > .bracket__round > .bracket__title + .bra
 
 ### Avatar con iniciales
 ```js
-SO.ui.avatar(jugadorOSlug, { size: 'sm'|'md'|'lg'|'xl', link: true, tono: 'polvo'|'bordo' })
+SO.ui.avatar(jugadorOSlug, { size: 'sm'|'md'|'lg'|'xl', link: true, tono: 'polvo'|'sede' })
 ```
 `.avatar` (marino), con `--sm` 28 · default 40 · `--md` 48 · `--lg` 88 · `--xl` 140 (aro lima). Si `jugador.foto` existe, muestra la foto. Para superponer varios: `.avatar-stack`.
 
@@ -191,13 +209,13 @@ En mobile es una hoja que sube desde abajo y en desktop queda centrado. `ancho: 
 ```js
 SO.ui.mount('#placa', '<div class="placa-frame">' + SO.ui.placaCuadros('caballeros-semipro', { titulo: 'Cuadros', posiciones: false }) + '</div>');
 ```
-`.placa` escala con su ancho (unidades `cqw`). Partes: `.placa__inner`, `__head`, `__logo`, `__brand`, `__title`, `__sub`, `__body` (`--one` para una sola zona), `__group h4 + ol > li (.is-q)`, `__foot`. Con `.placa--rojo` usa el fondo con gradiente en vez del bordó liso. Con `posiciones: true` muestra el récord G-P y resalta a los clasificados.
+`.placa` escala con su ancho (unidades `cqw`). Partes: `.placa__inner`, `__head`, `__logo`, `__brand`, `__title`, `__sub`, `__body` (`--one` para una sola zona), `__group h4 + ol > li (.is-q)`, `__foot`. Con `.placa--foco` usa el fondo con gradiente en vez del liso. Con `posiciones: true` muestra el récord G-P y resalta a los clasificados.
 
 ### Fotos con tratamiento
 ```html
 <a class="photo" href="…"><img src="assets/ig/saque.jpg" alt="…"><span class="photo__caption">Fase de grupos</span></a>
 ```
-`.photo` aplica duotono rojo y vuelve al color con hover (en `<a>` o `.is-hover`). Para dejar la foto a color con degradé abajo: `.photo--color`. El contenedor necesita alto: `aspect-ratio`, alto fijo o `img {position:absolute; inset:0}`.
+`.photo` muestra la foto a color con un degradé abajo para el epígrafe. El contenedor necesita alto: `aspect-ratio`, alto fijo o `img {position:absolute; inset:0}`.
 
 ### Logo
 `SO.ui.logoImg(40)` (el JPG real, circular) · `SO.ui.logoSVG(200)` (escudo recreado en SVG para tamaños grandes).

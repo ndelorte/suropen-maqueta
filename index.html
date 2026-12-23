@@ -3,50 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sur Open · Torneo Semi Pro de la Zona Sur · 2da Edición</title>
-  <meta name="description" content="Sur Open, el torneo SemiPRO de la Zona Sur. 2da Edición del 30/11 al 12/12/2026 en el Complejo Deportivo Avellaneda (Club Atlético Independiente). Cuadros, resultados en vivo y ranking.">
-  <meta name="theme-color" content="#A80F1A">
+  <title>Sur Open · Torneo Semi Pro de la Zona Sur</title>
+  <meta name="description" content="Sur Open, el torneo SemiPRO de tenis de la Zona Sur. Cuadros, resultados en vivo, ranking e inscripción online.">
+  <meta property="og:title" content="Sur Open · Torneo Semi Pro de la Zona Sur">
+  <meta property="og:description" content="Mirá cuándo jugás, seguí los resultados en vivo y anotate en la próxima edición.">
+  <meta name="theme-color" content="#0E1B3D">
   <link rel="icon" href="assets/ig/logo.jpg">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/secciones.css">
 </head>
 <body data-page="inicio">
   <div id="site-header"></div>
 
   <main id="main" class="main">
 
-    <!-- HERO tipo afiche -->
+    <!-- HERO: el borde de la foto es la costura en S del escudo -->
     <section class="hero" aria-labelledby="hero-title">
+      <figure class="hero__photo">
+        <img id="hero-img" src="assets/ig/saque.jpg" width="480" height="640" alt="Jugador del Sur Open en plena devolución sobre polvo de ladrillo">
+        <svg class="hero__seam hero__seam--d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M34 0C4 20 2 40 22 54S40 84 10 100"/></svg>
+        <svg class="hero__seam hero__seam--m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C22 1 40 1 54 9S84 19 100 3"/></svg>
+      </figure>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <clipPath id="costura-d" clipPathUnits="objectBoundingBox"><path d="M.34 0C.04 .2 .02 .4 .22 .54S.4 .84 .1 1L1 1 1 0z"/></clipPath>
+        <clipPath id="costura-m" clipPathUnits="objectBoundingBox"><path d="M0 .16C.22 .01 .4 .01 .54 .09S.84 .19 1 .03L1 1 0 1z"/></clipPath>
+      </defs></svg>
       <div class="container hero__grid">
         <div class="hero__text">
-          <p class="hero__kicker"><span class="semipro">Torneo <span>Semi</span><em>PRO</em></span><span class="chip chip--outline">2da Edición</span></p>
+          <p class="semipro">Torneo <span>Semi</span><em>PRO</em></p>
           <h1 class="lockup hero__lockup" id="hero-title" aria-label="Sur Open"><span class="lockup__sur" aria-hidden="true">SUR</span><span class="lockup__open" aria-hidden="true">OPEN</span></h1>
-          <p class="hero__sede">Complejo Deportivo Avellaneda</p>
-        </div>
-        <figure class="hero__photo">
-          <img src="assets/ig/afiche.jpg" width="512" height="640" alt="Jugador del Sur Open sacando, foto del afiche oficial de la 2da Edición">
-        </figure>
-        <div class="hero__info">
-          <div class="hero__dates">
-            <span class="hero__range"><b>30</b><small>nov</small><i aria-hidden="true"></i><b>12</b><small>dic</small></span>
-            <span class="hero__year">2026 · Club Atlético Independiente · Polvo de ladrillo</span>
-          </div>
-          <p class="hero__lead">El torneo SemiPRO de la Zona Sur. Cuatro categorías, <span id="hero-jugadores">50</span> jugadores y la final el sábado 12 de diciembre.</p>
+          <p class="hero__lead">El tenis de la Zona Sur juega acá. 2da Edición en juego hasta el sábado 12 de diciembre.</p>
           <div class="btn-row">
-            <a class="btn btn--primary btn--lg" href="#en-juego"><span class="live-dot" style="background:var(--marino)"></span>Ver partidos en vivo</a>
-            <a class="btn btn--ghost btn--lg" href="categoria.html">Ver cuadros</a>
+            <a class="btn btn--primary btn--lg" href="inscripcion.html">Jugar la 3ra Edición</a>
+            <a class="btn btn--ghost btn--lg" href="#en-juego">Ver partidos en vivo</a>
           </div>
         </div>
+        <!-- ¿Cuándo juego? -->
+        <form class="busca" id="busca" role="search" autocomplete="off">
+          <label class="busca__t" for="busca-q">¿Cuándo juego?</label>
+          <div class="busca__campo">
+            <input class="input" id="busca-q" type="text" placeholder="Escribí tu apellido" role="combobox" aria-expanded="false" aria-controls="busca-lista" aria-autocomplete="list">
+            <ul class="busca__lista" id="busca-lista" role="listbox" aria-label="Jugadores" hidden></ul>
+          </div>
+          <div id="busca-res" aria-live="polite"></div>
+        </form>
       </div>
     </section>
 
-    <!-- Estado del torneo -->
     <section class="estado" aria-label="Estado del torneo">
       <div class="container" id="estado"></div>
     </section>
 
-    <!-- EN JUEGO HOY -->
-    <section class="section" id="en-juego" aria-labelledby="t-enjuego">
+    <section class="section claro" id="en-juego" aria-labelledby="t-enjuego">
       <div class="container">
         <div class="section-head">
           <h2 id="t-enjuego">En juego hoy</h2>
@@ -57,53 +66,39 @@
       </div>
     </section>
 
-    <!-- Categorías -->
-    <section class="section section--dark" aria-labelledby="t-cat">
+    <section class="section" aria-labelledby="t-cat">
       <div class="container">
         <div class="section-head">
           <h2 id="t-cat">Cuadros</h2>
-          <p>Fase de grupos del 30/11 al 8/12. Después, eliminación directa hasta las finales del sábado 12.</p>
+          <p>Fase de grupos hasta el 8/12. Después, eliminación directa hasta las finales del sábado 12.</p>
         </div>
         <div class="grid-4" id="categorias"></div>
       </div>
     </section>
 
-    <!-- Premios -->
-    <section class="section" aria-labelledby="t-premios">
+    <section class="section claro" aria-labelledby="t-circuito">
       <div class="container">
-        <div class="section-head"><h2 id="t-premios">Premios</h2></div>
-        <div class="premios">
-          <div class="premio">
-            <span class="premio__label">1er puesto<br><b>Single</b></span>
-            <span class="premio__monto" id="premio-monto-0"><small>$</small>250.000</span>
-          </div>
-          <div class="premio">
-            <span class="premio__label">1er puesto<br><b>Dobles</b></span>
-            <span class="premio__monto" id="premio-monto-1"><small>$</small>300.000</span>
-          </div>
-          <figure class="premios__foto photo is-hover">
-            <img src="assets/ig/reel-2.jpg" width="360" height="640" alt="Mesa de premios en la cancha" loading="lazy">
-            <figcaption class="photo__caption">Y muchos premios más: sorteos de Independiente Store y Kirschbaum entre todos los inscriptos.</figcaption>
-          </figure>
+        <div class="section-head">
+          <h2 id="t-circuito">El circuito</h2>
+          <a class="section-head__link" href="circuito.html">Campeones y sedes</a>
         </div>
+        <div id="ediciones"></div>
       </div>
     </section>
 
-    <!-- Resultados y próximos -->
-    <section class="section section--dark" aria-label="Resultados y próximos partidos">
-      <div class="container grid-2 resultados">
-        <div>
-          <div class="section-head"><h2>Últimos resultados</h2><a class="section-head__link" href="fixture.html">Todos</a></div>
-          <div class="match-list" id="ultimos"></div>
+    <!-- 3ra Edición: cupos + premios -->
+    <section class="proxima" aria-labelledby="t-cta">
+      <div class="container proxima__grid">
+        <div class="proxima__txt">
+          <h2 class="proxima__t" id="t-cta">3ra Edición<span>Marzo 2027</span></h2>
+          <p class="lead">Elegís categoría, cargás tus datos y, si es dobles, sumás a tu pareja.</p>
+          <a class="btn btn--dark btn--lg" href="inscripcion.html">Reservar mi lugar</a>
         </div>
-        <div>
-          <div class="section-head"><h2>Próximos partidos</h2><a class="section-head__link" href="fixture.html?d=2026-12-05">Fixture</a></div>
-          <div class="match-list" id="proximos"></div>
-        </div>
+        <ul class="cupos" id="cupos"></ul>
+        <p class="proxima__premios">Premios de la 2da Edición: <b>$<span id="premio-monto-0">250.000</span></b> al campeón de single y <b>$<span id="premio-monto-1">300.000</span></b> a la pareja campeona de dobles, más sorteos entre todos los inscriptos.</p>
       </div>
     </section>
 
-    <!-- Galería -->
     <section class="section" aria-labelledby="t-galeria">
       <div class="container">
         <div class="section-head">
@@ -114,57 +109,43 @@
       </div>
     </section>
 
-    <!-- Sede -->
-    <section class="section section--dark" aria-labelledby="t-sede">
+    <section class="section claro" aria-labelledby="t-sede">
       <div class="container sede">
         <div class="sede__map" id="sede-mapa"></div>
         <div class="sede__info">
           <div class="section-head"><h2 id="t-sede">La sede</h2></div>
           <h3 class="sede__nombre">Complejo Deportivo Avellaneda</h3>
-          <p class="lead">Club Atlético Independiente. Todo el torneo se juega en las canchas de polvo de ladrillo del complejo. Acercate a alentar.</p>
+          <p class="lead">La 2da Edición se juega completa en las canchas del Club Atlético Independiente. Acercate a alentar.</p>
           <dl class="sede__datos">
-            <div><dt>Canchas</dt><dd>4 · polvo de ladrillo</dd></div>
-            <div><dt>Partidos del torneo</dt><dd>Lun a vie desde las 17 (último turno 20:30) · fines de semana desde las 10</dd></div>
+            <div><dt>Canchas</dt><dd>4 de polvo de ladrillo</dd></div>
+            <div><dt>Horarios</dt><dd>Lunes a viernes desde las 17. Fines de semana desde las 10.</dd></div>
             <div><dt>Dirección</dt><dd>Avellaneda, Buenos Aires <span class="muted">(a confirmar)</span></dd></div>
           </dl>
-          <div class="btn-row">
-            <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Complejo+Deportivo+Club+Atletico+Independiente+Avellaneda" target="_blank" rel="noopener">Cómo llegar</a>
-            <a class="btn btn--ghost" href="fixture.html">Horarios de hoy</a>
-          </div>
-          <figure class="orga">
-            <div class="orga__foto photo photo--color"><img src="assets/ig/organizadores.jpg" width="360" height="640" alt="La organización del Sur Open, con raquetas en la cancha" loading="lazy"></div>
-            <figcaption><span class="small muted">Sur Open</span><strong>La organización</strong></figcaption>
-          </figure>
+          <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&amp;query=Complejo+Deportivo+Club+Atletico+Independiente+Avellaneda" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </div>
-    </section>
-
-    <!-- Sponsors -->
-    <section class="section section--tight" aria-labelledby="t-sponsors">
-      <div class="container">
-        <div class="section-head"><h2 id="t-sponsors">Acompañan</h2></div>
+      <div class="container bloque-sponsors">
+        <div class="section-head"><h2>Acompañan</h2><a class="section-head__link" href="sponsors.html">Sumá tu marca</a></div>
         <div class="sponsors" id="sponsors"></div>
       </div>
     </section>
 
-    <!-- CTA inscripción -->
-    <section class="section" aria-labelledby="t-cta">
-      <div class="container">
-        <div class="cta">
-          <div class="cta__bg photo" aria-hidden="true"><img src="assets/ig/polvo.jpg" width="361" height="640" alt="" loading="lazy"></div>
-          <div class="cta__body">
-            <span class="chip chip--lima">Inscripción abierta</span>
-            <h2 class="cta__title" id="t-cta">3ra Edición<span>Marzo 2027</span></h2>
-            <p class="lead">Anotate online en dos minutos: elegís categoría, cargás tus datos y, si es dobles, sumás a tu pareja. Cupos limitados por categoría.</p>
-            <div class="btn-row">
-              <a class="btn btn--primary btn--lg" href="inscripcion.html">Inscribirme</a>
-              <a class="btn btn--ghost btn--lg" href="ranking.html">Ver ranking</a>
-            </div>
-          </div>
+    <section class="section" aria-labelledby="t-faq">
+      <div class="container faq">
+        <div>
+          <h2 class="h-display" id="t-faq">Antes de jugar</h2>
+          <p class="lead mt-4">Lo que más se pregunta por WhatsApp, respondido.</p>
+          <span class="maqueta-tag mt-4">Textos de ejemplo, a revisar por la organización</span>
+        </div>
+        <div class="faq__lista">
+          <details open><summary>¿Cuántos partidos me aseguro?</summary><p>En single jugás tres partidos de grupo. En dobles mixto, dos. Los que clasifican siguen en la llave de eliminación directa.</p></details>
+          <details><summary>¿Cómo se juega cada partido?</summary><p>Al mejor de tres sets. Si están un set por lado, se define con un super tie-break a 10 puntos.</p></details>
+          <details><summary>¿Cómo sé en qué categoría anotarme?</summary><p>Semi Pro es para jugadores con ritmo de competencia. Si es tu primer torneo, empezá por Amateur. Si tenés dudas, escribinos.</p></details>
+          <details><summary>¿Qué pasa si llueve?</summary><p>El partido se reprograma y el nuevo horario aparece en el fixture. Buscá tu apellido arriba para ver el tuyo.</p></details>
+          <details><summary>¿Para qué sirve el ranking?</summary><p>Cada edición suma puntos en tu categoría. La idea es que los ocho mejores jueguen el Masters de fin de temporada.</p></details>
         </div>
       </div>
     </section>
-
   </main>
 
   <div id="site-footer"></div>

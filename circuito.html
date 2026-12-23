@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>El circuito · Sur Open</title>
+  <meta name="description" content="Ediciones, sedes y campeones del Sur Open. Sumá a tu club como próxima sede.">
+  <meta name="theme-color" content="#0E1B3D">
+  <link rel="icon" href="assets/ig/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/secciones.css">
+</head>
+<body data-page="circuito">
+  <div id="site-header"></div>
+  <main id="main" class="main">
+    <div id="hero"></div>
+    <section class="section claro" aria-labelledby="t-ed">
+      <div class="container">
+        <div class="section-head"><h2 id="t-ed">Ediciones</h2><p>Cada sede le pone su color. El escudo, el ranking y los campeones son siempre del Sur Open.</p></div>
+        <div id="ediciones"></div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="t-camp">
+      <div class="container">
+        <div class="section-head"><h2 id="t-camp">Campeones de la 1ra Edición</h2><span class="maqueta-tag">Datos de ejemplo</span></div>
+        <div class="campeones" id="campeones"></div>
+        <p class="mt-4 small muted">Al terminar cada edición, los campeones se agregan solos con el resultado de la final.</p>
+      </div>
+    </section>
+    <section class="section claro" id="tu-club" aria-labelledby="t-club">
+      <div class="container dos">
+        <div>
+          <h2 class="h-display" id="t-club">Traé el Sur Open a tu club</h2>
+          <p class="lead mt-4">Buscamos sedes en la Zona Sur para las próximas ediciones.</p>
+          <ul class="listado">
+            <li><b>Tu club, protagonista</b>El sitio y las placas de Instagram llevan los colores del club durante toda la edición.</li>
+            <li><b>Movimiento todos los días</b><span id="mov"></span></li>
+            <li><b>La organización ya viene resuelta</b>Inscripción, cuadros, horarios y resultados se manejan desde el sistema del torneo.</li>
+          </ul>
+        </div>
+        <form class="form form-caja" data-form="Recibimos la propuesta de tu club (simulado).">
+          <div class="field"><label class="label" for="c-club">Club <span class="req">*</span></label><input class="input" id="c-club" required></div>
+          <div class="field--row field">
+            <div class="field"><label class="label" for="c-loc">Localidad <span class="req">*</span></label><input class="input" id="c-loc" required></div>
+            <div class="field"><label class="label" for="c-can">Canchas</label><input class="input" id="c-can" type="number" min="1" max="40" inputmode="numeric"></div>
+          </div>
+          <div class="field"><label class="label" for="c-nom">Tu nombre <span class="req">*</span></label><input class="input" id="c-nom" autocomplete="name" required></div>
+          <div class="field"><label class="label" for="c-tel">WhatsApp <span class="req">*</span></label><input class="input" id="c-tel" type="tel" autocomplete="tel" required></div>
+          <button class="btn btn--dark btn--lg" type="submit">Proponer mi club</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/circuito.js"></script>
+</body>
+</html>

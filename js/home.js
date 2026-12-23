@@ -17,8 +17,67 @@
     return SO.dias.filter(function (d) { return d >= f.desde && d <= f.hasta; }).length;
   }
   // Datos del hero y premios desde SO (no hardcodeados en el HTML)
-  ui.mount('#hero-jugadores', String(e.jugadores));
-  SO.torneo.premios.forEach(function (p, i) { ui.mount('#premio-monto-' + i, '<small>$</small>' + esc(p.montoTexto.replace('$', ''))); });
+  SO.torneo.premios.forEach(function (p, i) { ui.mount('#premio-monto-' + i, esc(p.montoTexto.replace('$', ''))); });
+  // La foto principal acompaña a la sede: el afiche rojo sólo cuando el sitio se viste de Independiente
+  if (SO.sede.actual() === 'cai') {
+    var img = document.getElementById('hero-img');
+    img.src = 'assets/ig/afiche-jugador.jpg'; img.width = 512; img.alt = 'Jugador sacando, foto del afiche oficial de la 2da Edición';
+  }
+
+  /* ---------- ¿Cuándo juego? ---------- */
+  (function () {
+    var q = document.getElementById('busca-q'), lista = document.getElementById('busca-lista'), res = document.getElementById('busca-res');
+    var CLAVE = 'suropen-mi-jugador', idx = -1, vistos = [];
+    function recordar(v) { try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (err) { /* nada */ } }
+    function cerrar() { lista.hidden = true; idx = -1; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+    function mostrar(slug) {
+      var j = SO.getJugador(slug);
+      if (!j) return;
+      cerrar(); q.value = SO.nombre(j); recordar(slug);
+      var m = SO.partidosDe({ jugador: slug, estado: 'en_juego' })[0] || SO.proximos(1, { jugador: slug })[0];
+      var cuerpo;
+      if (m) {
+        var rival = SO.participante(m[SO.ladoDe(m, slug) === 'a' ? 'b' : 'a']);
+        var vivo = m.estado === 'en_juego';
+        cuerpo = '<p class="busca__cuando">' + (vivo ? '<span class="live-dot"></span> Ahora' : esc(SO.fmt.relativa(m.fecha))) + (m.sinCancha ? '' : ' <b>' + m.hora + '</b>') + '</p>' +
+          '<p class="busca__det">' + (m.sinCancha ? 'Horario y cancha a confirmar' : 'Cancha ' + m.cancha) + ' · contra <b>' + esc(rival ? rival.nombreCorto : 'rival a definir') + '</b><br>' + esc(SO.getCategoria(m.categoria).corto) + ', ' + esc(SO.fmt.instancia(m)) + '</p>';
+      } else {
+        cuerpo = '<p class="busca__det">Ya jugaste todos tus partidos de grupo. Si clasificás, tu cruce aparece acá.</p>';
+      }
+      res.innerHTML = '<div class="busca__res">' + cuerpo + '<div class="busca__acc"><a href="' + ui.url.jugador(slug) + '">Ver mi ficha</a>' +
+        '<a href="#" data-simulado="el aviso por WhatsApp de cada partido de ' + esc(SO.nombreCorto(j)) + '">' + ui.icon('whatsapp') + 'Avisame por WhatsApp</a></div></div>';
+    }
+    function buscar() {
+      var t = SO.slugify(q.value);
+      vistos = t ? SO.jugadores.filter(function (j) { return (j.slug + '-' + SO.slugify(j.nombre + ' ' + j.apellido)).indexOf(t) >= 0; }).slice(0, 5) : [];
+      idx = -1;
+      if (!t) { res.innerHTML = ''; recordar(''); return cerrar(); }
+      lista.innerHTML = vistos.length ? vistos.map(function (j, i) {
+        return '<li role="option" id="bq-' + i + '" data-slug="' + j.slug + '" aria-selected="false">' + ui.avatar(j, { size: 'sm' }) + '<span>' + esc(SO.nombre(j)) + '<small>' + esc(SO.getCategoria(j.categoria).corto) + '</small></span></li>';
+      }).join('') : '<li class="is-vacio" role="option" aria-disabled="true">No hay nadie con ese apellido en esta edición.</li>';
+      lista.hidden = false; q.setAttribute('aria-expanded', 'true');
+    }
+    q.addEventListener('input', buscar);
+    q.addEventListener('focus', function () { q.select(); });
+    q.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') return cerrar();
+      if ((ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') || lista.hidden || !vistos.length) return;
+      ev.preventDefault();
+      idx = (idx + (ev.key === 'ArrowDown' ? 1 : -1) + vistos.length) % vistos.length;
+      lista.querySelectorAll('li').forEach(function (li, i) { li.setAttribute('aria-selected', i === idx); });
+      q.setAttribute('aria-activedescendant', 'bq-' + idx);
+    });
+    lista.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+    lista.addEventListener('click', function (ev) { var li = ev.target.closest('[data-slug]'); if (li) mostrar(li.getAttribute('data-slug')); });
+    q.addEventListener('blur', cerrar);
+    document.getElementById('busca').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!lista.hidden && vistos.length) mostrar(vistos[Math.max(0, idx)].slug);
+    });
+    var previo = null; try { previo = localStorage.getItem(CLAVE); } catch (err) { /* nada */ }
+    if (previo) mostrar(previo);
+  })();
+
   ui.mount('#estado',
     '<div class="estado__head">' +
       '<p class="estado__dia"><span class="live-dot"></span><b>Día ' + e.dia + '</b> de ' + e.totalDias + '<span class="estado__fase">' + esc(e.fase.nombre) + '</span></p>' +
@@ -71,9 +130,13 @@
   /* ---------- Categorías ---------- */
   ui.mount('#categorias', SO.categorias.map(ui.catCard).join(''));
 
-  /* ---------- Últimos resultados / próximos ---------- */
-  ui.mount('#ultimos', SO.ultimosResultados(4).map(function (m) { return ui.matchCard(m); }).join(''));
-  ui.mount('#proximos', SO.proximos(4).map(function (m) { return ui.matchCard(m); }).join(''));
+  /* ---------- Circuito y cupos de la próxima ---------- */
+  ui.mount('#ediciones', ui.ediciones());
+  ui.mount('#cupos', SO.categorias.map(function (c) {
+    var q = SO.cuposProxima(c.slug);
+    return '<li><a href="' + ui.url.inscripcion() + '"><span class="cupos__cat">' + esc(c.corto) + '</span><span class="cupos__n"><b>' + q.quedan + '</b> de ' + q.cupos + (q.porPareja ? ' parejas' : ' lugares') + '</span>' +
+      '<span class="cupos__bar"><i style="width:' + Math.round(q.ocupados / q.cupos * 100) + '%"></i></span></a></li>';
+  }).join(''));
 
   /* ---------- Galería (lightbox con el modal compartido) ---------- */
   var fotos = SO.galeria.filter(function (g) { return g.src.indexOf('afiche') < 0; }).slice(0, 8);
@@ -94,20 +157,7 @@
     });
   });
 
-  /* ---------- Acompañan (lee SO.sponsors: orden y altas/bajas del panel) ---------- */
-  var MARCA = {
-    'Independiente Store': '<span class="sponsor__mark sponsor__mark--store">Independiente<br>Store.</span>',
-    'Kirschbaum': '<span class="sponsor__mark sponsor__mark--kb">Kirschbaum<sup>®</sup><small>strings &amp; grips</small></span>',
-    'Club Atlético Independiente': '<span class="sponsor__mark sponsor__mark--cai">C.A. Independiente</span>'
-  };
-  ui.mount('#sponsors', SO.sponsors.map(function (s) {
-    var mark = MARCA[s.nombre] || '<span class="sponsor__mark sponsor__mark--store">' + esc(s.nombre) + (s.bajada ? '<br><small>' + esc(s.bajada) + '</small>' : '') + '</span>';
-    var meta = s.rol === 'Sede' ? 'Sede oficial del torneo' : esc(s.rubro || s.rol) + (s.handle ? ' · ' + esc(s.handle) : '');
-    var url = ui.urlSegura(s.url);
-    return url
-      ? '<a class="sponsor" href="' + esc(url) + '" target="_blank" rel="noopener">' + mark + '<span class="sponsor__meta">' + meta + '</span></a>'
-      : '<div class="sponsor">' + mark + '<span class="sponsor__meta">' + meta + '</span></div>';
-  }).join(''));
+  ui.mount('#sponsors', SO.sponsors.map(ui.sponsorCard).join(''));
 
   /* ---------- Mapa estilizado de la sede ---------- */
   var vivos = {};
@@ -125,7 +175,7 @@
   }
   ui.mount('#sede-mapa',
     '<svg viewBox="0 0 760 560" role="img" aria-label="Plano estilizado del complejo con las cuatro canchas">' +
-    '<rect width="760" height="560" fill="#4A060C"/>' +
+    '<rect width="760" height="560" style="fill:var(--sede-800)"/>' +
     '<path d="M0 520h760" stroke="#fff" stroke-opacity=".25" stroke-width="26"/>' +
     '<text x="24" y="526" font-family="Archivo, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" opacity=".7" letter-spacing="2">ACCESO · AVELLANEDA</text>' +
     cancha(40, 60, 1) + cancha(215, 60, 2) + cancha(390, 60, 3) + cancha(565, 60, 4) +

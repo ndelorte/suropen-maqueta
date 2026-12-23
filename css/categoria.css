@@ -10,7 +10,7 @@
 .cat-share-btn { box-shadow: 0 10px 30px -8px rgba(215,242,58,.7); }
 
 /* ---------- Resumen (franja oscura) ---------- */
-.cat-resumen { background: var(--rojo-950); border-block: 1px solid var(--line); padding: var(--s-4) 0; }
+.cat-resumen { background: var(--sede-950); border-block: 1px solid var(--line); padding: var(--s-4) 0; }
 .cat-stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); }
 .cat-stat--wide { grid-column: 1 / -1; }
 .cat-stat dt { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--fg-soft); }
@@ -56,7 +56,7 @@
 .llave-pie { margin-top: var(--s-4); max-width: 70ch; }
 
 /* ---------- Modal "Compartir cuadro" ---------- */
-.modal--share .modal__dialog { background: radial-gradient(120% 80% at 30% 0%, var(--rojo-600), var(--rojo-900)); }
+.modal--share .modal__dialog { background: radial-gradient(120% 80% at 30% 0%, var(--sede-600), var(--sede-900)); }
 @media (min-width: 700px) { .modal--share .modal__dialog { max-width: 920px; } }
 .share { display: grid; gap: var(--s-5); }
 @media (min-width: 760px) { .share { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: start; gap: var(--s-6); } }
@@ -93,14 +93,14 @@
 .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 3px; border-radius: var(--r-pill); background: rgba(0,0,0,.25); border: 1px solid var(--line); max-width: 100%; }
 .seg__btn { min-height: 40px; padding: 0 1em; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--fg); font: inherit; font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; cursor: pointer; }
 .seg__btn:hover { background: rgba(255,255,255,.1); }
-.seg__btn.is-active { background: var(--blanco); color: var(--rojo-700); }
+.seg__btn.is-active { background: var(--blanco); color: var(--sede-700); }
 .share__checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-sm); font-weight: 600; }
 .share__checks li { display: flex; align-items: center; gap: .5em; }
 .share__checks svg { color: var(--lima); flex: none; }
 .modal--share .modal__foot { border-top: 1px solid var(--line); padding-top: var(--s-4); }
 @media (max-width: 699px) {
   /* En el celu los dos botones quedan siempre a mano, pegados abajo de la hoja */
-  .modal--share .modal__foot { position: sticky; bottom: calc(var(--s-6) * -1); z-index: 2; margin: var(--s-5) calc(var(--gutter) * -1) calc(var(--s-6) * -1); padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom, 0px)); background: var(--rojo-900); flex-wrap: nowrap; }
+  .modal--share .modal__foot { position: sticky; bottom: calc(var(--s-6) * -1); z-index: 2; margin: var(--s-5) calc(var(--gutter) * -1) calc(var(--s-6) * -1); padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom, 0px)); background: var(--sede-900); flex-wrap: nowrap; }
   .modal--share .modal__foot .btn { flex: 1 1 0; padding-inline: .6em; }
 }
 .modal--share .modal__dialog:focus { outline: none; }

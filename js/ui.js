@@ -124,7 +124,7 @@
   };
 
   /* ---------- Avatar ---------- */
-  /** avatar(jugador|slug, {size:'sm'|'md'|'lg'|'xl', link:true, tono:'polvo'|'bordo'}) */
+  /** avatar(jugador|slug, {size:'sm'|'md'|'lg'|'xl', link:true, tono:'polvo'|'sede'}) */
   ui.avatar = function (j, o) {
     o = o || {};
     if (typeof j === 'string') j = SO.getJugador(j);
@@ -408,12 +408,63 @@
     return t;
   };
 
+  /* ---------- Marcas (nombre compuesto de cada sponsor) ---------- */
+  var MARCA = {
+    'Independiente Store': '<span class="sponsor__mark sponsor__mark--store">Independiente<br>Store.</span>',
+    'Kirschbaum': '<span class="sponsor__mark sponsor__mark--kb">Kirschbaum<sup>®</sup><small>strings &amp; grips</small></span>',
+    'Club Atlético Independiente': '<span class="sponsor__mark sponsor__mark--cai">C.A. Independiente</span>'
+  };
+  /** Tarjeta de sponsor (SO.sponsors: orden y altas/bajas del panel) */
+  ui.sponsorCard = function (s) {
+    var mark = MARCA[s.nombre] || '<span class="sponsor__mark sponsor__mark--store">' + esc(s.nombre) + (s.bajada ? '<br><small>' + esc(s.bajada) + '</small>' : '') + '</span>';
+    var meta = s.rol === 'Sede' ? 'Sede de la 2da Edición' : esc(s.rubro || s.rol) + (s.handle ? ' · ' + esc(s.handle) : '');
+    var url = ui.urlSegura(s.url), cuerpo = mark + '<span class="sponsor__meta">' + meta + '</span>';
+    return url ? '<a class="sponsor" href="' + esc(url) + '" target="_blank" rel="noopener">' + cuerpo + '</a>' : '<div class="sponsor">' + cuerpo + '</div>';
+  };
+
+  /* ---------- Tarjetas de edición: cada una con el color de su sede ---------- */
+  ui.ediciones = function () {
+    var t = SO.torneo, e = SO.estadoTorneo(), p = t.proximaEdicion, q = SO.cuposProxima();
+    function card(cls, n, chip, fecha, sede, pie) {
+      return '<li class="edi ' + cls + '"><span class="edi__n" aria-hidden="true">' + n + '</span><span class="chip">' + chip + '</span>' +
+        '<h3 class="edi__t">' + fecha + '</h3><p class="edi__sede">' + sede + '</p><p class="edi__pie">' + pie + '</p></li>';
+    }
+    return '<ol class="edis">' +
+      card('edi--ed1', '1', 'Jugada', esc(t.ediciones[0].fechas), 'Donde empezó todo', 'Primeros campeones y primeros puntos del ranking.') +
+      card('edi--cai', '2', '<span class="live-dot"></span>Día ' + e.dia + ' de ' + e.totalDias, '30/11 al 12/12', esc(t.sede.nombre), 'Vestida de rojo por jugarse en Independiente. <a href="fixture.html">Ver partidos</a>') +
+      card('edi--prox', '3', 'Inscripción abierta', esc(p.fechas), 'Sede a confirmar', q.lugares.quedan + ' lugares y ' + q.parejas.quedan + ' parejas disponibles. <a href="inscripcion.html">Anotarme</a>') +
+      card('edi--masters', ui.icon('trophy'), 'Propuesta', 'Masters', 'Cierre de temporada', 'Los 8 mejores de cada categoría. <a href="ranking.html">Ver quiénes entran hoy</a>') +
+      '</ol>';
+  };
+
+  /* ---------- Selector de colores de la sede ---------- */
+  ui.selectorSede = function () {
+    var v = SO.sede.actual(), libre = v.charAt(0) === '#';
+    return '<div class="skins" role="group" aria-label="Colores de la sede">' + SO.sede.presets.map(function (s) {
+      return '<button type="button" class="skin' + (v === s.id ? ' is-active' : '') + '" data-sede-id="' + s.id + '" aria-pressed="' + (v === s.id) + '">' +
+        '<i style="background:' + s.color + '"></i><span><b>' + esc(s.nombre) + '</b><small>' + esc(s.nota) + '</small></span></button>';
+    }).join('') +
+      '<label class="skin' + (libre ? ' is-active' : '') + '"><input type="color" data-sede-color value="' + (libre ? v : '#0B6B3A') + '" aria-label="Color del próximo club"><span><b>Otro club</b><small>Elegí su color</small></span></label></div>';
+  };
+  function cambiarSede(v) {
+    SO.sede.elegir(v);
+    var id = SO.sede.actual();
+    doc.querySelectorAll('.skin').forEach(function (b) {
+      var on = b.hasAttribute('data-sede-id') ? b.getAttribute('data-sede-id') === id : id.charAt(0) === '#';
+      b.classList.toggle('is-active', on);
+      if (b.hasAttribute('data-sede-id')) b.setAttribute('aria-pressed', on);
+    });
+    doc.dispatchEvent(new CustomEvent('so:sede', { detail: id }));
+  }
+
   /* ---------- Header / footer ---------- */
   var NAV = [
     { href: 'index.html', label: 'Inicio', key: 'inicio' },
     { href: 'categoria.html', label: 'Cuadros', key: 'categoria' },
     { href: 'fixture.html', label: 'Fixture', key: 'fixture' },
-    { href: 'ranking.html', label: 'Ranking', key: 'ranking' }
+    { href: 'ranking.html', label: 'Ranking', key: 'ranking' },
+    { href: 'circuito.html', label: 'Circuito', key: 'circuito' },
+    { href: 'sponsors.html', label: 'Marcas', key: 'sponsors' }
   ];
   function paginaActual() {
     var b = doc.body.getAttribute('data-page');
@@ -451,9 +502,9 @@
     return '<footer class="site-footer"><div class="container">' +
       '<div class="site-footer__grid">' +
       '<div class="site-footer__brand stack-sm">' + ui.semipro() + '<div>' + ui.lockup() + '</div><p class="small muted">' + esc(t.lema) + '. ' + esc(t.edicionTexto) + ', del 30 de noviembre al 12 de diciembre de 2026 en el ' + esc(t.sede.nombre) + ' (' + esc(t.sede.club) + ').</p></div>' +
-      '<div><h3>Torneo</h3><ul><li><a href="categoria.html">Cuadros y zonas</a></li><li><a href="fixture.html">Fixture y resultados</a></li><li><a href="ranking.html">Ranking Sur Open</a></li><li><a href="inscripcion.html">Inscripción 3ra Edición</a></li></ul></div>' +
+      '<div><h3>Torneo</h3><ul><li><a href="categoria.html">Cuadros y zonas</a></li><li><a href="fixture.html">Fixture y resultados</a></li><li><a href="ranking.html">Ranking Sur Open</a></li><li><a href="inscripcion.html">Inscripción 3ra Edición</a></li><li><a href="circuito.html">El circuito</a></li></ul></div>' +
       '<div><h3>Organizan</h3><ul><li><span class="muted small">' + esc(t.organizan.join(' & ')) + '</span></li><li><a href="' + t.instagram.url + '" target="_blank" rel="noopener">' + esc(t.instagram.handle) + '</a></li><li><a href="#" data-simulado="WhatsApp de la organización">WhatsApp</a></li></ul></div>' +
-      '<div><h3>Acompañan</h3><ul>' + SO.sponsors.filter(function (s) { return s.rol !== 'Sede'; }).map(function (s) { var u = ui.urlSegura(s.url), txt = esc(s.nombre) + (s.bajada ? ' ' + esc(s.bajada) : ''); return '<li>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + txt + '</a>' : '<span class="muted small">' + txt + '</span>') + '</li>'; }).join('') + '<li><span class="muted small">Sede: ' + esc(t.sede.club) + '</span></li></ul></div>' +
+      '<div><h3>Acompañan</h3><ul>' + SO.sponsors.filter(function (s) { return s.rol !== 'Sede'; }).map(function (s) { var u = ui.urlSegura(s.url), txt = esc(s.nombre) + (s.bajada ? ' ' + esc(s.bajada) : ''); return '<li>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + txt + '</a>' : '<span class="muted small">' + txt + '</span>') + '</li>'; }).join('') + '<li><span class="muted small">Sede: ' + esc(t.sede.club) + '</span></li><li><a href="sponsors.html">Sumá tu marca</a></li><li><a href="circuito.html#tu-club">Traé el torneo a tu club</a></li></ul></div>' +
       '</div>' +
       '<div class="site-footer__bottom"><span>© 2026 Sur Open Tenis · Avellaneda</span><span class="maqueta-tag">Maqueta · datos de prueba</span><a href="panel.html">Acceso organizadores</a></div>' +
       '</div></footer>';
@@ -484,6 +535,17 @@
       if (e.key !== 'Escape') return;
       if (modalEl) ui.modal.close();
       else if (doc.body.classList.contains('nav-open') && toggle) toggle.click();
+    });
+    doc.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sede-id]');
+      if (b) cambiarSede(b.getAttribute('data-sede-id'));
+    });
+    doc.addEventListener('input', function (e) { if (e.target.matches('[data-sede-color]')) cambiarSede(e.target.value); });
+    // Formularios de contacto simulados: <form data-form="Mensaje de confirmación">
+    doc.addEventListener('submit', function (e) {
+      var f = e.target.closest('[data-form]');
+      if (!f) return;
+      e.preventDefault(); ui.toast(f.getAttribute('data-form'), 'ok', 4000); f.reset();
     });
     // Acciones simuladas: <a data-simulado="Descripción">
     doc.addEventListener('click', function (e) {

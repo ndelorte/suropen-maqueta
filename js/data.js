@@ -877,6 +877,42 @@
     return hubo;
   }
   SO.demo.activa = aplicarDemo(SO.demo.leer());
+
+  /* ---------- Colores de la sede ----------
+     La identidad general es azul + lima (escudo). Cada edición puede vestirse con el color del club que la recibe:
+     de UN color se derivan los fondos, placas y tarjetas. La lima, el escudo y el tablero no cambian nunca. */
+  function hexRgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function rgbHex(c) { return '#' + c.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); }
+  function oscurecer(c, k) { return c.map(function (v) { return v * (1 - k); }); }
+  function contrasteBlanco(c) {
+    var l = c.map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    return 1.05 / (.2126 * l[0] + .7152 * l[1] + .0722 * l[2] + .05);
+  }
+  SO.sede = {
+    presets: [
+      { id: 'general', nombre: 'Sur Open', nota: 'Identidad general', color: '#0E1B3D' },
+      { id: 'cai', nombre: 'Independiente', nota: '2da Edición', color: '#C1121F' }
+    ],
+    /** 'general' | 'cai' | '#rrggbb' */
+    actual: function () { var v = SO.sede.memoria || SO.demo.leer().sede; return v === 'cai' || /^#[0-9a-f]{6}$/i.test(v || '') ? v : 'general'; },
+    aplicar: function () {
+      if (!root.document) return;
+      var v = SO.sede.actual(), st = root.document.documentElement.style, vars = {};
+      if (v !== 'general') {
+        var c = hexRgb(v === 'cai' ? SO.sede.presets[1].color : v);
+        while (contrasteBlanco(c) < 6) c = oscurecer(c, .04); // el texto blanco siempre se tiene que leer
+        vars = { '500': 0, '600': .14, '700': .28, '800': .44, '900': .62, '950': .76 };
+        Object.keys(vars).forEach(function (k) { st.setProperty('--sede-' + k, rgbHex(oscurecer(c, vars[k]))); });
+        st.setProperty('--placa', rgbHex(oscurecer(c, .36)));
+        st.setProperty('--sombra-rgb', oscurecer(c, .78).map(Math.round).join(', '));
+      } else {
+        ['sede-500', 'sede-600', 'sede-700', 'sede-800', 'sede-900', 'sede-950', 'placa', 'sombra-rgb'].forEach(function (k) { st.removeProperty('--' + k); });
+      }
+      root.document.documentElement.setAttribute('data-sede', v.charAt(0) === '#' ? 'otra' : v);
+    },
+    elegir: function (v) { SO.sede.memoria = v; var d = SO.demo.leer(); d.sede = v; SO.demo.guardar(d); SO.sede.aplicar(); }
+  };
+  SO.sede.aplicar();
   armarSemisMixto(); // deja las semis de Mixto según las tablas (ya con lo cargado en el panel)
 
 })(typeof window !== 'undefined' ? window : globalThis);

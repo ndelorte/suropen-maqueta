@@ -144,13 +144,13 @@
   }
 
   /* ---------- Compartir cuadro (placa IG) ---------- */
-  var share = { modo: 'cuadros', fondo: 'bordo' };
+  var share = { modo: 'cuadros', fondo: 'liso' };
 
   function placaHTML() {
     var html = ui.placaCuadros(state.cat, share.modo === 'posiciones'
       ? { titulo: 'Posiciones', posiciones: true }
       : { titulo: 'Cuadros', posiciones: false });
-    if (share.fondo === 'rojo') html = html.replace('class="placa"', 'class="placa placa--rojo"');
+    if (share.fondo === 'foco') html = html.replace('class="placa"', 'class="placa placa--foco"');
     return html;
   }
   function caption() {
@@ -189,7 +189,7 @@
         '<h3 class="share__title">Tu placa de <em>' + esc(c.corto) + '</em>, lista para subir</h3>' +
         '<p class="share__lead">Sale con los datos del torneo al minuto: nombres, zonas y posiciones de hoy. Misma estética que las placas oficiales, en 1080 × 1350 px (formato 4:5 de Instagram).</p>' +
         '<div class="share__opt"><span class="share__label">Contenido</span>' + seg('Modo', [['cuadros', 'Cuadros'], ['posiciones', 'Posiciones al ' + SO.fmt.diaMes(SO.hoy)]], share.modo) + '</div>' +
-        '<div class="share__opt"><span class="share__label">Fondo</span>' + seg('Fondo', [['bordo', 'Bordó placa'], ['rojo', 'Rojo afiche']], share.fondo) + '</div>' +
+        '<div class="share__opt"><span class="share__label">Fondo</span>' + seg('Fondo', [['liso', 'Liso'], ['foco', 'Con luz']], share.fondo) + '</div>' +
         '<ul class="share__checks">' +
           '<li>' + icon('check', 16) + 'Se actualiza sola con cada resultado</li>' +
           '<li>' + icon('check', 16) + 'Una por categoría, en un clic</li>' +
