@@ -5,7 +5,7 @@
   ui.mount('#hero', ui.pageHero({
     crumbs: [['Inicio', 'index.html'], ['Propuesta']],
     titulo: '<em>El sitio</em><br><span>del Sur Open</span>',
-    sub: ['Propuesta para la organización', 'Maqueta navegable'],
+    sub: ['Propuesta de Nicolas Delorte', 'Maqueta navegable'],
     acciones: '<a class="btn btn--primary" href="index.html">Entrar al sitio</a><a class="btn btn--ghost" href="panel.html">Entrar al panel</a>'
   }));
   ui.mount('#selector', ui.selectorSede());
