@@ -4,7 +4,7 @@
   var SO = window.SO, ui = SO.ui, esc = ui.esc;
   ui.mount('#hero', ui.pageHero({
     crumbs: [['Inicio', 'index.html'], ['Marcas']],
-    titulo: '<em>Tu marca</em><br><span>en la cancha</span>',
+    titulo: 'Tu marca en la cancha', foto: 'grupo-mixto.jpg', foco: '50% 66%',
     sub: ['Jugadores, familias y clubes de la Zona Sur'],
     acciones: '<a class="btn btn--primary" href="#t-prueba">Probar con mi marca</a>'
   }));

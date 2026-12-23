@@ -4,7 +4,7 @@
   var SO = window.SO, ui = SO.ui, esc = ui.esc;
   ui.mount('#hero', ui.pageHero({
     crumbs: [['Inicio', 'index.html'], ['Circuito']],
-    titulo: '<em>El</em> <span>circuito</span>',
+    titulo: 'El circuito', foto: 'premiacion.jpg', foco: '50% 42%',
     sub: ['Tenis SemiPRO en la Zona Sur', 'Ediciones, sedes y campeones'],
     acciones: '<a class="btn btn--primary" href="#tu-club">Traer el torneo a mi club</a><a class="btn btn--ghost" href="ranking.html">Ver ranking</a>'
   }));

@@ -5,11 +5,11 @@
 /* ---------- Circuito: 3 ediciones + Masters ---------- */
 .rk-circuito { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); counter-reset: none; }
 .rk-ed { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--s-3); align-items: start; padding: var(--s-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
-.rk-ed__num { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-style: italic; font-stretch: 118%; font-size: 1.6rem; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.rk-ed__num { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.6rem; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 .rk-ed__num svg { width: 24px; height: 24px; }
 .rk-ed__body { display: grid; gap: 2px; min-width: 0; }
-.rk-ed__kicker { font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--fg-soft); }
-.rk-ed__fecha { font-size: var(--fs-xl); font-weight: 900; text-transform: uppercase; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.05; }
+.rk-ed__kicker { font-size: var(--fs-xs); font-weight: 500; color: var(--fg-soft); }
+.rk-ed__fecha { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
 .rk-ed__meta { font-size: var(--fs-sm); color: var(--fg-soft); }
 .rk-ed__meta a { font-weight: 700; color: var(--fg); }
 .rk-ed__bar { display: block; height: 4px; margin-top: var(--s-2); background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; }
@@ -29,21 +29,21 @@
 }
 
 /* ---------- Encabezado de la tabla ---------- */
-.rk-cat-name { display: block; font-weight: 300; font-style: italic; font-size: .62em; letter-spacing: -.01em; margin-top: .15em; }
+.rk-cat-name { display: block; font-weight: 300; font-size: .62em; letter-spacing: -.01em; margin-top: .15em; }
 
 /* ---------- Podio ---------- */
 .rk-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: var(--s-2); margin: var(--s-5) 0 var(--s-5); }
 .rk-step { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
 .rk-step__who { display: grid; justify-items: center; gap: 4px; padding-bottom: var(--s-3); min-width: 0; max-width: 100%; }
-.rk-step__name { font-size: clamp(.95rem, 3.6vw, 1.35rem); font-weight: 900; font-style: italic; text-transform: uppercase; font-stretch: 108%; letter-spacing: -.02em; line-height: 1.05; margin-top: var(--s-2); overflow-wrap: anywhere; }
+.rk-step__name { font-size: clamp(.95rem, 3.6vw, 1.35rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; margin-top: var(--s-2); overflow-wrap: anywhere; }
 .rk-step__name a { text-decoration: none; }
 .rk-step__name a:hover { text-decoration: underline; }
-.rk-step__sub { font-size: var(--fs-xs); color: var(--fg-soft); font-style: italic; }
+.rk-step__sub { font-size: var(--fs-xs); color: var(--fg-soft); }
 .rk-step__block { width: 100%; display: grid; justify-items: center; align-content: start; gap: 2px; padding: var(--s-3) var(--s-1) var(--s-4); background: var(--placa); border: 1px solid rgba(255,255,255,.16); border-bottom: 0; border-radius: var(--r-sm) var(--r-sm) 0 0; position: relative; }
 .rk-step__block::before { content: ""; position: absolute; left: 10%; right: 10%; top: 8px; height: 1px; background: rgba(255,255,255,.5); }
-.rk-step__pos { font-size: clamp(2.2rem, 11vw, 4rem); font-weight: 900; font-style: italic; font-stretch: 118%; line-height: .9; letter-spacing: -.04em; margin-top: var(--s-2); }
-.rk-step__pts { font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 900; line-height: 1; }
-.rk-step__pts small { font-size: .55em; font-weight: 700; margin-left: .2em; color: var(--fg-soft); text-transform: uppercase; }
+.rk-step__pos { font-size: clamp(2.2rem, 11vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin-top: var(--s-2); }
+.rk-step__pts { font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 700; line-height: 1; }
+.rk-step__pts small { font-size: .55em; font-weight: 700; margin-left: .2em; color: var(--fg-soft); }
 .rk-step--1 .rk-step__block { min-height: 168px; background: var(--marino); border-color: var(--lima); box-shadow: 0 0 0 1px var(--lima), var(--shadow-2); }
 .rk-step--1 .rk-step__pos { color: var(--lima); }
 .rk-step--1 .avatar { box-shadow: inset 0 0 0 3px var(--lima); }
@@ -55,25 +55,25 @@
 
 /* ---------- Tabla ---------- */
 .rk-table .col-pos { position: relative; }
-.rk-table th small, .rk-col-ed small { display: block; font-size: .62rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--fg-mute); }
+.rk-table th small, .rk-col-ed small { display: block; font-size: .75rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--fg-mute); }
 .rk-th-live small { color: var(--lima); display: flex; align-items: center; justify-content: center; gap: .35em; }
 .rk-th-live .live-dot { width: 6px; height: 6px; }
-.rk-col-ed b { font-weight: 800; }
+.rk-col-ed b { font-weight: 650; }
 .rk-col-ed small { margin-top: 1px; }
 .rk-col-ed.col-live small { color: var(--fg-soft); font-weight: 600; }
 .rk-col-next { color: var(--fg-mute); }
 .rk-col-total { font-size: 1.1rem !important; letter-spacing: -.01em; }
 .rk-table tr.is-top1 .rk-col-total { color: var(--lima); }
-.rk-trend--new { font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--marino); background: var(--blanco); padding: .1em .4em; border-radius: var(--r-pill); }
-.rk-mini { display: none; font-size: .72rem; font-style: normal; color: var(--fg-soft); margin-top: 2px; }
-.rk-mini b { color: var(--fg); font-weight: 800; }
+.rk-trend--new { font-size: .75rem; font-weight: 650; color: var(--marino); background: var(--blanco); padding: .1em .4em; border-radius: var(--r-pill); }
+.rk-mini { display: none; font-size: .75rem; font-style: normal; color: var(--fg-soft); margin-top: 2px; }
+.rk-mini b { color: var(--fg); font-weight: 650; }
 .rk-mini .rk-mini__live { color: var(--lima); }
 .rk-trend-m { display: none; }
 .rk-table .table__player .name { display: block; }
 /* Corte del Masters */
 .rk-table tr.rk-cut td { padding: 0; border-bottom: 1px solid var(--line); background: transparent; }
 .rk-table tr.rk-cut td:first-child { box-shadow: none; }
-.rk-table tr.rk-cut span { display: block; padding: .35rem .6rem; text-align: left; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--lima); background: rgba(215,242,58,.1); }
+.rk-table tr.rk-cut span { display: block; padding: .35rem .6rem; text-align: left; font-size: .75rem; font-weight: 650; color: var(--lima); background: rgba(215,242,58,.1); }
 .rk-table tr.rk-cut:hover { background: transparent; }
 
 /* Mobile: se colapsan las columnas por edición en una línea debajo del nombre */
@@ -81,8 +81,8 @@
   .rk-col-ed, .rk-col-var { display: none; }
   .rk-mini { display: block; }
   .rk-trend-m { display: block; line-height: 1; margin-top: 2px; }
-  .rk-trend-m .trend { font-size: .62rem; }
-  .rk-trend-m .rk-trend--new { font-size: .5rem; padding: .1em .3em; }
+  .rk-trend-m .trend { font-size: .75rem; }
+  .rk-trend-m .rk-trend--new { font-size: .75rem; padding: .1em .3em; }
   .rk-table .col-pos { width: 40px; }
   .rk-table .col-name { min-width: 0; }
   .rk-table .avatar-stack { display: none; }
@@ -95,10 +95,10 @@
 @media (min-width: 900px) { .rk-puntos { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: var(--s-7); } }
 .rk-pts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
 .rk-pts__row { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 4.2rem; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
-.rk-pts__ronda { font-weight: 800; text-transform: uppercase; font-size: var(--fs-sm); font-stretch: 106%; line-height: 1.15; }
+.rk-pts__ronda { font-weight: 650; font-size: var(--fs-sm); line-height: 1.15; }
 .rk-pts__bar { height: 8px; background: rgba(255,255,255,.12); border-radius: 4px; overflow: hidden; }
 .rk-pts__bar > i { display: block; height: 100%; background: var(--blanco); border-radius: 4px; }
-.rk-pts__val { text-align: right; font-weight: 900; font-size: 1.3rem; font-stretch: 110%; }
+.rk-pts__val { text-align: right; font-weight: 700; font-size: 1.3rem; }
 .rk-pts__row.is-champ { background: var(--marino); border-color: var(--lima); }
 .rk-pts__row.is-champ .rk-pts__bar > i { background: var(--lima); }
 .rk-pts__row.is-champ .rk-pts__val { color: var(--lima); }
@@ -109,10 +109,10 @@
 .rk-masters > .chip, .rk-masters > .btn { justify-self: start; }
 .rk-masters .btn { white-space: normal; text-align: center; max-width: 100%; padding-block: .75em; line-height: 1.15; }
 .rk-masters::after { content: ""; position: absolute; z-index: -1; right: -70px; top: -70px; width: 220px; height: 220px; border-radius: 50%; border: 1px solid rgba(215,242,58,.4); }
-.rk-masters__title { font-size: clamp(2.4rem, 10vw, 3.4rem); font-weight: 900; font-style: italic; text-transform: uppercase; font-stretch: 118%; letter-spacing: -.04em; line-height: .85; }
-.rk-masters__title span { display: block; font-style: normal; font-weight: 300; font-stretch: 112%; }
+.rk-masters__title { font-size: clamp(2.4rem, 10vw, 3.4rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+.rk-masters__title span { display: block; font-style: normal; font-weight: 300; }
 .rk-masters p { color: var(--fg-soft); }
 .rk-masters p b { color: var(--fg); }
 .rk-masters__list { margin: 0; padding-left: 1.1em; font-size: var(--fs-sm); color: var(--fg-soft); display: grid; gap: 4px; }
 .rk-masters__list li::marker { color: var(--lima); }
-.rk-ejemplo { width: fit-content; min-height: 22px; font-size: .64rem; }
+.rk-ejemplo { width: fit-content; min-height: 22px; font-size: .75rem; }

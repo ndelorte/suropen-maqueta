@@ -4,7 +4,7 @@
   var SO = window.SO, ui = SO.ui;
   ui.mount('#hero', ui.pageHero({
     crumbs: [['Inicio', 'index.html'], ['Propuesta']],
-    titulo: '<em>El sitio</em><br><span>del Sur Open</span>',
+    titulo: 'El sitio del Sur Open', foto: 'red.jpg', foco: '50% 26%',
     sub: ['Propuesta de Nicolas Delorte', 'Maqueta navegable'],
     acciones: '<a class="btn btn--primary" href="index.html">Entrar al sitio</a><a class="btn btn--ghost" href="panel.html">Entrar al panel</a>'
   }));

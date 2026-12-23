@@ -307,16 +307,12 @@
     var jug = ps.filter(function (m) { return m.estado === 'finalizado'; }).length;
     var vivos = ps.filter(function (m) { return m.estado === 'en_juego'; }).length;
     var inscriptos = SO.gruposDe(c.slug).reduce(function (s, g) { return s + g.participantes.length; }, 0);
-    return '<a class="cat-card' + (c.premio ? ' cat-card--prize' : '') + '" href="' + ui.url.categoria(c.slug) + '">' +
-      '<span class="cat-card__ball" aria-hidden="true"></span>' +
-      '<span class="cat-card__kicker">' + esc(c.formato.split(' · ')[0]) + '</span>' +
-      '<h3 class="cat-card__title">' + esc(c.linea1) + '<span><em>' + esc(c.linea2) + '</em></span></h3>' +
-      '<span class="cat-card__meta"><span><strong>' + inscriptos + '</strong> ' + (c.tipo === 'dobles' ? 'parejas' : 'jugadores') + '</span>' +
-      '<span><strong>' + jug + '/' + ps.length + '</strong> jugados</span>' +
-      (vivos ? '<span class="chip chip--lima"><span class="live-dot" style="background:var(--marino)"></span>' + vivos + ' en juego</span>' : '') +
-      (c.premio ? '<span class="chip chip--outline">Premio ' + esc(c.premio) + '</span>' : '') + '</span>' +
-      '<span class="cat-card__bar" aria-hidden="true"><i style="width:' + Math.round(jug / ps.length * 100) + '%"></i></span>' +
-      '<span class="cat-card__go" aria-hidden="true">' + ui.icon('arrow') + '</span>' +
+    return '<a class="cat-row" href="' + ui.url.categoria(c.slug) + '">' +
+      '<h3 class="cat-row__t">' + esc(c.linea1) + ' <span>' + esc(c.linea2) + '</span></h3>' +
+      '<span class="cat-row__f">' + esc(c.formato.split(' · ')[0]) + '</span>' +
+      '<span class="cat-row__n"><b>' + inscriptos + '</b> ' + (c.tipo === 'dobles' ? 'parejas' : 'jugadores') + ', <b>' + jug + '</b> de ' + ps.length + ' partidos</span>' +
+      (vivos ? '<span class="cat-row__v chip chip--lima">' + vivos + ' en juego</span>' : '') +
+      (c.premio ? '<span class="cat-row__p"><b>' + esc(c.premio) + '</b><small>al campeón</small></span>' : '') +
       '</a>';
   };
 
@@ -349,18 +345,18 @@
   };
 
   /* ---------- Hero de página interior ---------- */
-  /** pageHero({crumbs:[['Inicio','index.html'],['Cuadros']], titulo:'<em>Cuadros</em>', sub:['...'], acciones:'html', art:true}) */
+  /** pageHero({crumbs:[['Inicio','index.html'],['Cuadros']], titulo:'<em>Cuadros</em>', sub:['...'], acciones:'html', foto:'red.jpg', foco:'50% 30%'}) */
   ui.pageHero = function (o) {
     var crumbs = (o.crumbs || []).map(function (c, i, a) {
       var it = c[1] ? '<a href="' + c[1] + '">' + esc(c[0]) + '</a>' : '<span aria-current="page">' + esc(c[0]) + '</span>';
       return it + (i < a.length - 1 ? '<span aria-hidden="true">/</span>' : '');
     }).join('');
-    return '<header class="page-hero"><div class="container">' +
+    return '<header class="page-hero' + (o.foto ? ' page-hero--foto' : '') + '">' + (o.foto ? '<img class="page-hero__foto" src="assets/ig/' + o.foto + '" alt=""' + (o.foco ? ' style="object-position:' + o.foco + '"' : '') + '>' : '') + '<div class="container">' +
       (crumbs ? '<nav class="page-hero__crumbs" aria-label="Migas de pan">' + crumbs + '</nav>' : '') +
       '<h1 class="page-hero__title">' + o.titulo + '</h1>' +
       (o.sub && o.sub.length ? '<div class="page-hero__sub">' + o.sub.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>' : '') +
       (o.acciones ? '<div class="page-hero__actions btn-row">' + o.acciones + '</div>' : '') +
-      '</div>' + (o.art === false ? '' : '<div class="page-hero__art" aria-hidden="true">' + ui.logoSVG(420) + '</div>') + '</header>';
+      '</div>' + '</header>';
   };
 
   /* ---------- Modal ---------- */
@@ -426,14 +422,14 @@
   ui.ediciones = function () {
     var t = SO.torneo, e = SO.estadoTorneo(), p = t.proximaEdicion, q = SO.cuposProxima();
     function card(cls, n, chip, fecha, sede, pie) {
-      return '<li class="edi ' + cls + '"><span class="edi__n" aria-hidden="true">' + n + '</span><span class="chip">' + chip + '</span>' +
+      return '<li class="edi ' + cls + '"><span class="chip">' + chip + '</span>' +
         '<h3 class="edi__t">' + fecha + '</h3><p class="edi__sede">' + sede + '</p><p class="edi__pie">' + pie + '</p></li>';
     }
     return '<ol class="edis">' +
-      card('edi--ed1', '1', 'Jugada', esc(t.ediciones[0].fechas), 'Donde empezó todo', 'Primeros campeones y primeros puntos del ranking.') +
+      card('edi--ed1', '1', 'Jugada', esc(t.ediciones[0].fechas), '1ra Edición', 'Primeros campeones y primeros puntos del ranking.') +
       card('edi--cai', '2', '<span class="live-dot"></span>Día ' + e.dia + ' de ' + e.totalDias, '30/11 al 12/12', esc(t.sede.nombre), 'Vestida de rojo por jugarse en Independiente. <a href="fixture.html">Ver partidos</a>') +
       card('edi--prox', '3', 'Inscripción abierta', esc(p.fechas), 'Sede a confirmar', q.lugares.quedan + ' lugares y ' + q.parejas.quedan + ' parejas disponibles. <a href="inscripcion.html">Anotarme</a>') +
-      card('edi--masters', ui.icon('trophy'), 'Propuesta', 'Masters', 'Cierre de temporada', 'Los 8 mejores de cada categoría. <a href="ranking.html">Ver quiénes entran hoy</a>') +
+      card('edi--masters', '', 'Propuesta', 'Masters', 'Cierre de temporada', 'Los 8 mejores de cada categoría. <a href="ranking.html">Ver quiénes entran hoy</a>') +
       '</ol>';
   };
 

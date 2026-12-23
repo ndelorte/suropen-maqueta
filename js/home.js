@@ -169,7 +169,7 @@
       '<rect x="18" y="22" width="114" height="206" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>' +
       '<path d="M32 22v206M118 22v206M32 76h86M32 174h86M75 76v98" stroke="#fff" stroke-width="2" opacity=".85" fill="none"/>' +
       '<path d="M8 125h134" stroke="#fff" stroke-width="3"/>' +
-      '<text x="75" y="-10" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-style="italic" font-size="18" fill="#fff">CANCHA ' + n + '</text>' +
+      '<text x="75" y="-10" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="650" font-size="18" fill="#fff">Cancha ' + n + '</text>' +
       (live ? '<circle cx="138" cy="-16" r="7" fill="#D7F23A"><animate attributeName="r" values="6;9;6" dur="1.4s" repeatCount="indefinite"/></circle>' : '') +
       '</g>';
   }
@@ -177,10 +177,10 @@
     '<svg viewBox="0 0 760 560" role="img" aria-label="Plano estilizado del complejo con las cuatro canchas">' +
     '<rect width="760" height="560" style="fill:var(--sede-800)"/>' +
     '<path d="M0 520h760" stroke="#fff" stroke-opacity=".25" stroke-width="26"/>' +
-    '<text x="24" y="526" font-family="Archivo, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" opacity=".7" letter-spacing="2">ACCESO · AVELLANEDA</text>' +
+    '<text x="24" y="526" font-family="Archivo, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" opacity=".85">Acceso por Avellaneda</text>' +
     cancha(40, 60, 1) + cancha(215, 60, 2) + cancha(390, 60, 3) + cancha(565, 60, 4) +
     '<rect x="40" y="380" width="250" height="90" rx="3" fill="#0E1B3D"/>' +
-    '<text x="165" y="432" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="16" fill="#fff">CLUB HOUSE · MESA DE CONTROL</text>' +
+    '<text x="165" y="432" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="16" fill="#fff">Club house y mesa de control</text>' +
     '<g transform="translate(470 380)">' + ui.logoSVG(90).replace('<svg ', '<svg x="0" y="0" ') + '</g>' +
     '<text x="575" y="420" font-family="Archivo, Arial, sans-serif" font-weight="900" font-style="italic" font-size="26" fill="#fff">SUR</text>' +
     '<text x="632" y="420" font-family="Archivo, Arial, sans-serif" font-weight="300" font-size="26" fill="#fff">OPEN</text>' +

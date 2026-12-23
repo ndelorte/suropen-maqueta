@@ -63,7 +63,7 @@ Reglas: funciona con `file://`, así que nada de `fetch()`, ES modules ni build.
 
 `body.theme-panel` redefine los semánticos (`--fg`, `--surface`, `--line`…), así que los componentes se adaptan solos.
 
-**Tipografía:** Archivo (variable: peso 100–900, ancho 62–125 %, itálica), con fallback Helvetica/Arial. Títulos en mayúsculas, peso 800–900 y `font-stretch` 105–118 %. Nombres de jugadores en itálica liviana, formato "Apellido, Nombre" (clase `.name`). Números con `.tnum` / tabular-nums.
+**Tipografía:** Archivo, con fallback Helvetica/Arial. La versión ancha, itálica y black es **exclusiva del logotipo** (`.lockup`, `.semipro`, nombre en la ficha del jugador), igual que en el afiche. Todo lo demás va en ancho normal: títulos en minúscula, peso 700 y tracking -.02em; texto 400; etiquetas chicas 500, nunca menores a .75rem ni en mayúsculas. Mayúsculas sólo en el logotipo, las placas y los apellidos del tablero. Números con `.tnum`.
 
 ### Colores de la sede
 
@@ -170,7 +170,7 @@ SO.ui.bracket('damas-semipro')        // sólo final
 Estructura: `.bracket-wrap > .bracket > .bracket__round > .bracket__title + .bracket__body > .bracket__pair > .bracket__match (.is-final) > .bracket__team (.is-winner) + .bracket__info`. En mobile scrollea en horizontal. Los nombres provisorios (según la tabla actual) llevan `.is-provisional`, que agrega "· hoy".
 
 ### Tarjeta de categoría
-`SO.ui.catCard(categoria)` genera `a.cat-card` (con `--prize` si tiene premio), `__kicker`, `__title` (que lleva `<span><em>`), `__meta`, `__bar > i` y `__go`. Grilla sugerida: `.grid-4`.
+`SO.ui.catCard(categoria)` genera un renglón `a.cat-row` (`__t` título, `__f` formato, `__n` avance, `__v` en juego, `__p` premio). Va dentro de `.cat-list`.
 
 ### Avatar con iniciales
 ```js
@@ -335,3 +335,7 @@ Si cargás un resultado en el panel, mutá el partido (`estado='finalizado'`, `s
 `esc(s)` · `qs(name)` (query string) · `$(sel)` · `$$(sel)` · `mount(selOEl, html)` · `url.categoria(slug)` · `url.jugador(slug)` · `url.fixture(fecha)` (usa `?d=`) · `url.ranking(slug)` (usa `?c=`) · `url.inscripcion()` · `icon(name)` (arrow, arrow-left, close, pin, calendar, clock, share, download, trophy, ball, court, users, list, grid, edit, check, lock, image, instagram, menu, star, whatsapp) · `logoSVG(size)` · `logoImg(size, cls)` · `lockup(cls)` · `semipro()` · `statusPill(x)` · `avatar(j, o)` · `nombreParticipante(id, {corto, link})` · `matchCard(m, o)` · `scoreboard(m)` · `scoreboardIdle(cancha, prox)` · `tablaZona(cat, g, o)` · `bracket(cat)` · `categoriaPills(activo, o)` · `catCard(c)` · `placaCuadros(cat, o)` · `pageHero(o)` · `modal.open/close/el` · `toast(msg, tipo, ms)` (devuelve el elemento) · `headerHTML(activa)` / `footerHTML()` / `fabHTML()` (los usa ui.js solo).
 
 Parámetros de URL acordados: `categoria.html?c=<slug>`, `jugador.html?j=<slug>`, `fixture.html?d=<YYYY-MM-DD>`, `ranking.html?c=<slug>`.
+
+## Qué evitar
+
+Para que el sitio no se vea como una plantilla: sin degradés de fondo, grano, brillos ni marcas de agua; sin etiquetas en mayúsculas sobre los títulos; sin filetes debajo de cada título; botones con esquinas de 6px (las pills son sólo para filtros). Los encabezados internos llevan una foto real del torneo (`pageHero({ foto, foco })`).
